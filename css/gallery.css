@@ -1,0 +1,11 @@
+.fancybox__slide .fancybox__content {
+  width: min(85vw, 960px) !important;
+  height: min(63.75vw, 720px) !important;
+  max-height: 75vh !important;
+}
+
+.fancybox__slide .fancybox-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
