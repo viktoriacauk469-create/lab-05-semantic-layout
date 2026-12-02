@@ -66,6 +66,7 @@
           <ul class="flex justify-center gap-6">
             <li><a href="#features" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Можливості</a></li>
             <li><a href="#how" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Як це працює</a></li>
+            <li><a href="#weight-check" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Розрахунок</a></li>
             <li><a href="#video" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Відео</a></li>
             <li><a href="gallery.html" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Галерея</a></li>
             <li><a href="reviews.html" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Відгуки</a></li>
@@ -172,7 +173,7 @@
               <p class="text-caption font-semibold text-primary">Мій простір</p>
               <ul class="mt-2 flex flex-wrap gap-1 wide:flex-nowrap wide:flex-col">
                 <li><a href="#diary" aria-current="page" class="flex min-h-11 items-center gap-2 rounded-xl px-4 text-small font-medium no-underline transition-colors duration-200 hover:bg-primary-soft hover:text-primary-hover active:bg-primary-soft bg-primary-soft text-primary"><span class="text-primary"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-dashboard"></use></svg></span> Щоденник</a></li>
-                <li><a href="#weight" class="flex min-h-11 items-center gap-2 rounded-xl px-4 text-small font-medium text-text no-underline transition-colors duration-200 hover:bg-primary-soft hover:text-primary-hover active:bg-primary-soft"><span class="text-primary"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-scale"></use></svg></span> Вага</a></li>
+                <li><a href="#weight-check" class="flex min-h-11 items-center gap-2 rounded-xl px-4 text-small font-medium text-text no-underline transition-colors duration-200 hover:bg-primary-soft hover:text-primary-hover active:bg-primary-soft"><span class="text-primary"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-scale"></use></svg></span> Вага</a></li>
                 <li><a href="#ration" class="flex min-h-11 items-center gap-2 rounded-xl px-4 text-small font-medium text-text no-underline transition-colors duration-200 hover:bg-primary-soft hover:text-primary-hover active:bg-primary-soft"><span class="text-primary"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-bowl"></use></svg></span> Харчування</a></li>
                 <li><a href="#profile" class="flex min-h-11 items-center gap-2 rounded-xl px-4 text-small font-medium text-text no-underline transition-colors duration-200 hover:bg-primary-soft hover:text-primary-hover active:bg-primary-soft"><span class="text-primary"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-paw"></use></svg></span> Профіль</a></li>
                 <li><a href="#" class="flex min-h-11 items-center gap-2 rounded-xl px-4 text-small font-medium text-text no-underline transition-colors duration-200 hover:bg-primary-soft hover:text-primary-hover active:bg-primary-soft"><span class="text-primary"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-gear"></use></svg></span> Налаштування</a></li>
@@ -190,7 +191,7 @@
                 <p class="text-muted text-small">Вітаємо, Олено. Сьогодні все під контролем.</p>
               </div>
               <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <a href="#weigh" class="btn btn--primary btn--sm"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-plus"></use></svg> Додати вагу</a>
+                <a href="#weight-check" class="btn btn--primary btn--sm"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-plus"></use></svg> Додати вагу</a>
                 <a href="#ration" class="btn btn--outline btn--sm"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-bowl"></use></svg> Записати їжу</a>
               </div>
             </header>
@@ -204,36 +205,13 @@
                 <p class="badge badge--success"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-circle-check"></use></svg> У межах норми</p>
               </div> 
               <dl>
-                <div><dt>Здорова межа Марса</dt><dd>12–13 кг</dd><dd class="mt-1"><a href="#" class="inline-flex min-h-11 items-center font-semibold text-primary text-small no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active">Редагувати профіль</a></dd></div>
+                <div><dt>Здорова межа Марса</dt><dd>10–13 кг</dd><dd class="mt-1"><a href="#" class="inline-flex min-h-11 items-center font-semibold text-primary text-small no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active">Редагувати профіль</a></dd></div>
                 <div><dt>Останнє зважування</dt><dd>12,4 кг</dd><dd class="mt-1 text-muted text-small">Сьогодні о 09:00</dd></div>
               </dl>
             </article>
 
-            <!-- Картки панелі: графік ваги, раціони, попередні записи й форми. -->
-            <section class="grid gap-6 cards:grid-cols-3" aria-label="Показники та записи щоденника">
-              <!-- Графік SVG порівнює вагу з позначеною здоровою межею. -->
-              <article class="card cards:col-span-2" id="weight" data-aos="fade-up">
-                <header class="flex items-start gap-2 text-primary">
-                  <svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-scale"></use></svg>
-                  <div><h3 class="font-sans text-heading3 font-semibold text-text">Динаміка ваги</h3><p class="text-muted text-small">9 вересня — 7 жовтня 2026</p></div>
-                </header>
-                <div class="flex gap-1" role="group" aria-label="Період графіка">
-                  <button type="button" aria-pressed="true" class="min-h-9 cursor-pointer rounded-lg px-4 font-sans text-small font-semibold text-primary transition-colors duration-200 hover:bg-primary-soft active:bg-primary-soft bg-primary-soft">Місяць</button>
-                  <button type="button" aria-pressed="false" class="min-h-9 cursor-pointer rounded-lg px-4 font-sans text-small font-semibold text-primary transition-colors duration-200 hover:bg-primary-soft active:bg-primary-soft">3 місяці</button>
-                  <button type="button" aria-pressed="false" class="min-h-9 cursor-pointer rounded-lg px-4 font-sans text-small font-semibold text-primary transition-colors duration-200 hover:bg-primary-soft active:bg-primary-soft">Рік</button>
-                </div>
-                <p class="flex flex-wrap items-center gap-4"><strong class="text-3xl font-extrabold">12,4 кг</strong> <span class="badge badge--info">−0,4 кг за місяць</span></p>
-                <figure>
-                  <svg class="h-auto w-full" viewBox="0 0 520 190" role="img" aria-labelledby="chart-title">
-                    <title id="chart-title">Вага Марса за місяць знизилась з 12,9 до 12,4 кг, у межах здорової зони 12–13 кг</title>
-                    <rect x="60" y="14" width="440" height="126" class="fill-secondary-soft"/>
-                    <g class="fill-muted text-axis"><text x="52" y="22" text-anchor="end">13,0</text><text x="52" y="82" text-anchor="end">12,6</text><text x="52" y="136" text-anchor="end">12,2</text>
-                      <text x="60" y="162">09.09</text><text x="170" y="162">16.09</text><text x="280" y="162">23.09</text><text x="390" y="162">30.09</text><text x="480" y="162">07.10</text></g>
-                    <polyline points="60,42 500,112" class="fill-none stroke-secondary-strong stroke-3" stroke-linecap="round"/>
-                  </svg>
-                  <figcaption class="mt-2 text-muted text-small">Здорова межа Марса: 12–13 кг. Поточна вага в нормі.</figcaption>
-                </figure>
-              </article>
+            <!-- Картки панелі: поточний і попередній раціони та щоденна нотатка. -->
+            <section class="grid gap-6 md:grid-cols-2" aria-label="Показники та записи щоденника">
 
               <!-- Поточний раціон відображає приклад добових порцій. -->
               <article class="card" id="ration" data-aos="fade-up" data-aos-delay="100">
@@ -243,17 +221,6 @@
                 </header>
                 <ul class="grid gap-1 font-medium"><li>100 г Корм «Мурчик»</li><li>40 г смаколики</li></ul>
                 <a href="#" class="btn btn--primary btn--block"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-plus"></use></svg> Встановити новий раціон</a>
-              </article>
-
-              <!-- Список останніх зважувань дає змогу порівняти значення за датами. -->
-              <article class="card cards:col-span-2" data-aos="fade-up">
-                <header class="flex items-start gap-2"><div><h3 class="font-sans text-heading3 font-semibold text-text">Останні зважування</h3><p class="text-muted text-small">Однаковий час — точніше порівняння</p></div></header>
-                <ul>
-                  <li class="flex items-center gap-4 border-b border-border py-4"><span class="flex-none text-primary"><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-scale"></use></svg></span><span class="flex-1">7 жовтня</span><strong>12,4 кг</strong><small class="min-w-14 rounded-full bg-secondary-soft px-2 py-0.5 text-right text-caption text-secondary-strong">−0,1 кг</small></li>
-                  <li class="flex items-center gap-4 border-b border-border py-4"><span class="flex-none text-primary"><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-scale"></use></svg></span><span class="flex-1">30 вересня</span><strong>12,5 кг</strong><small class="min-w-14 rounded-full bg-secondary-soft px-2 py-0.5 text-right text-caption text-secondary-strong">−0,1 кг</small></li>
-                  <li class="flex items-center gap-4 border-b border-border py-4"><span class="flex-none text-primary"><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-scale"></use></svg></span><span class="flex-1">23 вересня</span><strong>12,6 кг</strong><small class="min-w-14 rounded-full bg-secondary-soft px-2 py-0.5 text-right text-caption text-secondary-strong">−0,1 кг</small></li>
-                </ul>
-                <p class="text-center"><a href="#" class="inline-flex min-h-11 items-center font-semibold no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active">Вся історія ваги</a></p>
               </article>
 
               <!-- Коротка історія попередніх раціонів. -->
@@ -266,25 +233,8 @@
                 </ul>
               </article>
 
-              <!-- Демо-форма нового зважування; action="#" не зберігає дані на сервері. -->
-              <article class="card cards:col-span-2" id="weigh" data-aos="fade-up">
-                <header class="flex items-start gap-2"><div><h3 class="font-sans text-heading3 font-semibold text-text">Нове зважування</h3></div></header>
-                <form class="grid gap-4 grid-cols-form items-end" action="#" method="post">
-                  <div class="grid gap-1"><label class="text-small font-semibold" for="weight-input">Вага, кг</label><input id="weight-input" name="weight" type="number" step="0.1" min="0" inputmode="decimal" placeholder="Наприклад 12,4" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base font-normal text-text "></div>
-                  <div class="grid gap-1"><label class="text-small font-semibold" for="weight-date">Дата зважування</label><input id="weight-date" name="date" type="date" value="2026-10-07" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base font-normal text-text "></div>
-                  <button type="submit" class="col-span-full justify-self-start btn btn--primary btn--sm">Зберегти зважування</button>
-                </form>
-              </article>
-
-              <!-- Інформаційна картка з нагадуванням про регулярне зважування. -->
-              <article class="card" data-aos="fade-up" data-aos-delay="100">
-                <p class="badge badge--warning"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-clock"></use></svg> Нагадування активне</p>
-                <p class="text-small">Зважуйте Марса раз на тиждень. Якщо вага різко зміниться або зникне апетит — зверніться до ветеринара.</p>
-                <a href="#" class="btn btn--outline btn--sm">Налаштувати нагадування</a>
-              </article>
-
               <!-- Демо-форма нотатки про самопочуття; action="#" не зберігає дані на сервері. -->
-              <article class="card cards:col-span-full" data-aos="fade-up">
+              <article class="card md:col-span-2" data-aos="fade-up">
                 <header class="flex items-start gap-2 text-primary">
                   <svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-heart"></use></svg>
                   <div><h3 class="font-sans text-heading3 font-semibold text-text">Нотатка на сьогодні</h3><p class="text-muted text-small">Самопочуття, активність, спостереження</p></div>
@@ -297,6 +247,144 @@
               </article>
             </section>
           </section>
+        </div>
+      </section>
+
+      <section class="py-12 lg:py-16" id="weight-check" aria-labelledby="weight-check-title">
+        <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
+          <header class="mb-8 grid max-w-section gap-2">
+            <p class="text-caption font-semibold text-primary">Інструмент для щоденника</p>
+            <h2 class="font-sans text-heading2 font-bold" id="weight-check-title">Перевірте динаміку ваги Марса</h2>
+            <p class="text-muted">Порівняйте два зважування, перевірте здорову межу та оцініть зміну за вибраний період.</p>
+          </header>
+
+          <div class="grid gap-6 lg:grid-cols-2">
+            <form id="weight-form" class="card grid grid-cols-1 gap-4 md:grid-cols-2" novalidate aria-labelledby="weight-check-title">
+              <div class="grid gap-1">
+                <label class="text-small font-semibold" for="prev-weight">Попередня вага, кг</label>
+                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="prev-weight" name="prev-weight" min="1" max="60" step="0.1" required value="11.2" inputmode="decimal" aria-describedby="prev-source-note error-prev-weight" aria-invalid="false">
+                <p id="prev-source-note" class="text-small text-muted" aria-live="polite"></p>
+                <div class="flex flex-wrap gap-2">
+                  <button class="inline-flex min-h-11 items-center rounded-lg px-2 text-small font-semibold text-primary underline underline-offset-2 transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2" type="button" id="prev-unlock-btn">Змінити вручну</button>
+                  <button class="hidden inline-flex min-h-11 items-center rounded-lg px-2 text-small font-semibold text-primary underline underline-offset-2 transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2" type="button" id="prev-lock-btn">Брати з журналу</button>
+                </div>
+                <p id="error-prev-weight" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
+              </div>
+
+              <div class="grid content-start gap-1">
+                <label class="text-small font-semibold" for="curr-weight">Поточна вага, кг</label>
+                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="curr-weight" name="curr-weight" min="1" max="60" step="0.1" required value="11.5" inputmode="decimal" aria-describedby="error-curr-weight" aria-invalid="false">
+                <p id="error-curr-weight" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
+              </div>
+
+              <div class="grid gap-1 md:col-span-2">
+                <label class="flex items-center justify-between gap-4 text-small font-semibold" for="weighing-date">
+                  <span>Дата зважування</span>
+                  <span><output id="days-output" for="weighing-date">14</output> днів від попереднього</span>
+                </label>
+                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="date" id="weighing-date" name="weighing-date" required aria-describedby="days-output error-days" aria-invalid="false">
+                <p id="error-days" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
+              </div>
+
+              <fieldset class="grid gap-2 md:col-span-2" aria-describedby="error-range">
+                <legend class="mb-2 text-small font-semibold">Здорова межа ваги, кг</legend>
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <div class="grid gap-1">
+                    <label class="text-small font-medium" for="range-min">Мінімум</label>
+                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="range-min" name="range-min" min="1" max="60" step="0.1" required value="10" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
+                  </div>
+                  <div class="grid gap-1">
+                    <label class="text-small font-medium" for="range-max">Максимум</label>
+                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="range-max" name="range-max" min="1" max="60" step="0.1" required value="13" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
+                  </div>
+                </div>
+                <p id="error-range" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
+              </fieldset>
+
+              <div class="grid gap-1">
+                <label class="text-small font-semibold" for="sensitivity">Чутливість сповіщення</label>
+                <select class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" id="sensitivity" name="sensitivity" aria-describedby="error-sensitivity" aria-invalid="false">
+                  <option value="2">Чутлива (2%)</option>
+                  <option value="3" selected>Стандартна (3%)</option>
+                  <option value="5">М'яка (5%)</option>
+                </select>
+                <p id="error-sensitivity" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
+              </div>
+
+              <div class="grid content-start gap-1">
+                <label class="flex min-h-11 items-center gap-3 text-small font-medium md:mt-7" for="same-time">
+                  <input class="h-5 w-5 accent-current" type="checkbox" id="same-time" name="same-time" checked aria-describedby="hint-same-time error-same-time" aria-invalid="false">
+                  <span>Зважували в той самий час доби</span>
+                </label>
+                <p id="hint-same-time" class="hidden text-small text-muted">Зважуйте Марса в один і той самий час доби, щоб порівняння було точним.</p>
+                <p id="error-same-time" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
+              </div>
+
+              <div class="flex flex-wrap gap-3 md:col-span-2">
+                <button class="btn btn--primary" type="button" id="add-log-btn">
+                  <svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                  Додати до журналу
+                </button>
+                <button class="btn btn--outline" type="button" id="clear-log-btn">Очистити журнал</button>
+                <button class="btn btn--outline" type="button" id="reset-btn">Скинути</button>
+              </div>
+            </form>
+
+            <div class="grid content-start gap-4">
+              <div id="result" class="card grid gap-4" aria-live="polite">
+                <h3 class="font-sans text-heading3 font-semibold text-text">Результат перевірки</h3>
+                <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div>
+                    <dt class="text-small text-muted">Зміна ваги</dt>
+                    <dd id="result-change" class="text-lead font-semibold text-text">+0,3 кг</dd>
+                  </div>
+                  <div>
+                    <dt class="text-small text-muted">Зміна, %</dt>
+                    <dd id="result-percent" class="text-lead font-semibold text-text">+2,7%</dd>
+                  </div>
+                  <div>
+                    <dt class="text-small text-muted">Зміна за тиждень</dt>
+                    <dd id="result-rate" class="text-lead font-semibold text-text">+0,15 кг/тиждень</dd>
+                  </div>
+                  <div class="sm:col-span-3">
+                    <dt class="mb-1 text-small text-muted">Статус</dt>
+                    <dd>
+                      <span id="result-status" class="badge badge--success">
+                        <svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-circle-check"></use></svg>
+                        <span id="result-status-text">У межах здорової межі</span>
+                      </span>
+                    </dd>
+                  </div>
+                </dl>
+                <p id="result-alert" class="flex items-start gap-2 rounded-xl bg-secondary-soft p-4 text-small text-secondary-strong">
+                  <svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-clock"></use></svg>
+                  <span id="result-alert-text">Різких змін немає.</span>
+                </p>
+              </div>
+
+              <p class="text-small text-muted">Це не медична порада. Здорову межу ваги узгодьте з ветеринаром.</p>
+
+              <figure id="chart-figure" class="card grid gap-4">
+                <figcaption class="font-sans text-heading3 font-semibold text-text">Динаміка ваги Марса</figcaption>
+                <div id="weight-chart" class="overflow-x-auto" aria-describedby="chart-summary"></div>
+                <p id="chart-summary" class="sr-only"></p>
+                <ul class="flex flex-wrap gap-x-6 gap-y-3 text-small text-muted" aria-label="Легенда графіка">
+                  <li class="flex items-center gap-2">
+                    <span class="h-4 w-4 rounded-sm border border-border bg-secondary-soft" aria-hidden="true"></span>
+                    Здорова межа — зафарбована зона
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="w-6 border-t border-border-strong" aria-hidden="true"></span>
+                    Вага — лінія
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="badge--warning h-4 w-4" aria-hidden="true"></span>
+                    Поза здоровою межею — квадратний маркер
+                  </li>
+                </ul>
+              </figure>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -427,5 +515,6 @@
       });
     </script>
     <script src="js/validation.js" defer></script>
+    <script src="js/widget.js" defer></script>
   </body>
 </html>

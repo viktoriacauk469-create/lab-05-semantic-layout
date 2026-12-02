@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./index.html", "./validation.js"],
+  content: ["./index.html", "./validation.js", "./js/widget.js"],
   theme: {
     screens: {
       sm: "640px",
