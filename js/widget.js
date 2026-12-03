@@ -670,32 +670,44 @@
     if (!chartFeatureAvailable) {
       return;
     }
-    if (!values) {
+    let points;
+    let minKg;
+    let maxKg;
+
+    if (values) {
+      points =
+        log.length > 0
+          ? log.map((entry) => ({
+              day: Number(entry.day),
+              weightKg: Number(entry.weightKg),
+              date: entry.date,
+            }))
+          : [
+              {
+                day: 0,
+                weightKg: Number(values.prevKg),
+                date: addDaysToDate(values.weighingDate, -values.days),
+              },
+              {
+                day: Number(values.days),
+                weightKg: Number(values.currKg),
+                date: values.weighingDate,
+              },
+            ];
+      minKg = Number(values.minKg);
+      maxKg = Number(values.maxKg);
+    } else if (log.length > 0) {
+      points = log.map((entry) => ({
+        day: Number(entry.day),
+        weightKg: Number(entry.weightKg),
+        date: entry.date,
+      }));
+      minKg = readWeight(elements["range-min"]).roundedKg;
+      maxKg = readWeight(elements["range-max"]).roundedKg;
+    } else {
       renderChartPlaceholder();
       return;
     }
-
-    const points =
-      log.length > 0
-        ? log.map((entry) => ({
-            day: Number(entry.day),
-            weightKg: Number(entry.weightKg),
-            date: entry.date,
-          }))
-        : [
-            {
-              day: 0,
-              weightKg: Number(values.prevKg),
-              date: addDaysToDate(values.weighingDate, -values.days),
-            },
-            {
-              day: Number(values.days),
-              weightKg: Number(values.currKg),
-              date: values.weighingDate,
-            },
-          ];
-    const minKg = Number(values.minKg);
-    const maxKg = Number(values.maxKg);
     const hasValidData =
       points.length > 0 &&
       points.every(
@@ -1040,7 +1052,11 @@
 
     const values = getValidatedValues();
     if (!values) {
-      elements.result.classList.add("hidden");
+      if (log.length === 0) {
+        elements.result.classList.add("hidden");
+      } else {
+        elements.result.classList.remove("hidden");
+      }
       setAddLogDisabled(true);
       renderChart(null);
       return null;
