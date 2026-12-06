@@ -1,6 +1,4 @@
-document.addEventListener('DOMContentLoaded', function () {
-  if (typeof Fancybox === 'undefined') return;
-
+  if (typeof Fancybox !== 'undefined') {
   Fancybox.bind('[data-fancybox]', {
     Toolbar: {
       display: {
@@ -18,4 +16,4 @@ document.addEventListener('DOMContentLoaded', function () {
       PanZoom: { maxScale: 3 },
     },
   });
-});
+  }

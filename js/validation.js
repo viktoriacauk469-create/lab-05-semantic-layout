@@ -1,4 +1,6 @@
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
+  "use strict";
+
   const form = document.getElementById("feedbackForm");
   const dialog = document.getElementById("feedbackSuccessDialog");
   const closeButton = document.getElementById("feedbackSuccessClose");
@@ -136,17 +138,30 @@ document.addEventListener("DOMContentLoaded", () => {
     return setFieldState(name, validators[name]());
   }
 
-  for (const [name, field] of Object.entries(fields)) {
-    const eventName = name === "agreement" ? "change" : "input";
+  const fieldNames = new Map(
+    Object.entries(fields).map(([name, field]) => [field, name]),
+  );
 
-    field.addEventListener("blur", () => {
+  form.addEventListener("focusout", (event) => {
+    const name = fieldNames.get(event.target);
+    if (name) {
       validateField(name);
-    });
+    }
+  });
 
-    field.addEventListener(eventName, () => {
+  form.addEventListener("input", (event) => {
+    const name = fieldNames.get(event.target);
+    if (name && name !== "agreement") {
       validateField(name);
-    });
-  }
+    }
+  });
+
+  form.addEventListener("change", (event) => {
+    const name = fieldNames.get(event.target);
+    if (name === "agreement") {
+      validateField(name);
+    }
+  });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -170,14 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
     dialog.close();
   });
 
-  dialog.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      dialog.close();
-    }
-  });
-
   dialog.addEventListener("close", () => {
     submitButton.focus();
   });
-});
+})();

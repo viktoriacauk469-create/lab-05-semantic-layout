@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -128,6 +140,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   #top > div:first-child {
-    background: url("./assets/images/hero-loop.png") center / cover;
+    background: url("../assets/images/hero-loop.webp") center / cover;
   }
 }

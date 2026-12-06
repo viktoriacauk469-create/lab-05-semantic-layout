@@ -7,8 +7,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Пухнастий друг — щоденник здоров'я улюбленця</title>
     <meta name="description" content="Щоденник ваги та харчування домашнього улюбленця: графік динаміки ваги, раціон і щоденні нотатки в одному місці.">
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
     <link rel="stylesheet" href="css/output.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+    <link rel="preload" as="image" href="assets/images/hero-loop.webp" fetchpriority="high">
   </head>
   <body class="m-0 bg-background text-text font-sans text-base leading-6">
     <!-- Посилання дає змогу клавіатурою одразу перейти до основного вмісту. -->
@@ -66,7 +68,7 @@
           <ul class="flex justify-center gap-6">
             <li><a href="#features" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Можливості</a></li>
             <li><a href="#how" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Як це працює</a></li>
-            <li><a href="#weight-check" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Розрахунок</a></li>
+            <li><a href="#weight-check" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Розрахунок ваги</a></li>
             <li><a href="#video" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Відео</a></li>
             <li><a href="gallery.html" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Галерея</a></li>
             <li><a href="reviews.html" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Відгуки</a></li>
@@ -85,7 +87,8 @@
       <!-- Перший екран із фоновим відео, коротким описом сервісу та кнопками переходу. -->
       <section class="grid min-h-hero overflow-hidden bg-tint" id="top" aria-labelledby="hero-title">
         <div class="relative col-start-1 row-start-1" aria-hidden="true">
-          <video class="col-start-1 row-start-1 h-full w-full object-cover motion-reduce:hidden" autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-loop.png">
+          <video class="col-start-1 row-start-1 h-full w-full object-cover motion-reduce:hidden" width="1276" height="676" controls autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-loop.webp">
+            <source src="assets/video/video_content_demo.webm" type="video/webm">
             <source src="assets/video/video_content_demo.mp4" type="video/mp4">
           </video>
         </div>
@@ -113,19 +116,19 @@
           </header>
           <div class="grid grid-cols-features gap-6">
             <article class="card" data-aos="fade-up" data-aos-delay="0">
-              <span class="grid h-14 w-14 place-items-center rounded-xl bg-primary-soft"><img class="h-10 w-10 object-contain" src="assets/icons/icon_2.svg" alt="" width="40" height="40" loading="lazy"></span>
+              <span class="grid h-14 w-14 place-items-center rounded-xl bg-primary-soft"><img class="h-10 w-10 object-contain" src="assets/icons/icon_2.svg" alt="" width="40" height="40"></span>
               <h3 class="font-sans text-heading3 font-semibold text-text">Вага під контролем</h3>
               <p class="text-small text-muted">Записуйте зважування, бачте тренд і порівнюйте показники зі здоровою межею улюбленця.</p>
               <p class="text-small font-semibold text-primary">Динаміка замість здогадок</p>
             </article>
             <article class="card" data-aos="fade-up" data-aos-delay="100">
-              <span class="grid h-14 w-14 place-items-center rounded-xl bg-primary-soft"><img class="h-10 w-10 object-contain" src="assets/icons/icon_3.svg" alt="" width="40" height="40" loading="lazy"></span>
+              <span class="grid h-14 w-14 place-items-center rounded-xl bg-primary-soft"><img class="h-10 w-10 object-contain" src="assets/icons/icon_3.svg" alt="" width="40" height="40"></span>
               <h3 class="font-sans text-heading3 font-semibold text-text">Раціон без зайвого</h3>
               <p class="text-small text-muted">Плануйте добову норму та відмічайте порції. Знайте, скільки грамів і калорій залишилося на день.</p>
               <p class="text-small font-semibold text-primary">Кожна порція має значення</p>
             </article>
             <article class="card" data-aos="fade-up" data-aos-delay="200">
-              <span class="grid h-14 w-14 place-items-center rounded-xl bg-primary-soft"><img class="h-10 w-10 object-contain" src="assets/icons/icon_1.svg" alt="" width="40" height="40" loading="lazy"></span>
+              <span class="grid h-14 w-14 place-items-center rounded-xl bg-primary-soft"><img class="h-10 w-10 object-contain" src="assets/icons/icon_1.svg" alt="" width="40" height="40"></span>
               <h3 class="font-sans text-heading3 font-semibold text-text">Історія вашої турботи</h3>
               <p class="text-small text-muted">Зберігайте щоденні нотатки й звички в одному щоденнику. Важливе легко знайти перед візитом до лікаря.</p>
               <p class="text-small font-semibold text-primary">Менше тривоги, більше ясності</p>
@@ -156,9 +159,12 @@
         <!-- ===== МЕДІА: відео YouTube (початок) ===== -->
         <figure class="mx-auto w-full max-w-[56rem]">
           <div class="aspect-[16/9] w-full overflow-hidden rounded-xl shadow-lg">
-            <iframe class="block h-full w-full border-0" src="https://www.youtube-nocookie.com/embed/xofrhWtnd0I" title="Відео про важливість регулярного зважування улюбленців" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <button type="button" class="embed-facade flex h-full w-full items-center justify-center bg-tint text-primary" data-embed-target="videoEmbed" data-embed-src="https://www.youtube-nocookie.com/embed/xofrhWtnd0I" aria-label="Завантажити відео про важливість регулярного зважування">
+              <span class="btn btn--primary">Завантажити відео</span>
+            </button>
+            <div id="videoEmbed" class="hidden h-full w-full"></div>
           </div>
-          <figcaption class="mt-2 text-muted text-small">Регулярне зважування допомагає стежити за здоров’ям улюбленця. <a class="font-semibold text-primary underline underline-offset-2 hover:text-primary-hover" href="https://www.youtube.com/watch?v=xofrhWtnd0I" target="_blank" rel="noopener noreferrer">Дивитися на YouTube</a></figcaption>
+          <figcaption class="mt-2 text-muted text-small">Регулярне зважування допомагає стежити за здоров’ям улюбленця. <a class="font-semibold text-primary underline underline-offset-2 hover:text-primary-hover" href="https://www.youtube.com/watch?v=xofrhWtnd0I" target="_blank" rel="noopener noreferrer">Дивитися на YouTube<span class="sr-only"> (відкриється в новій вкладці)</span></a></figcaption>
         </figure>
         <!-- ===== МЕДІА: відео YouTube (кінець) ===== -->
       </div>
@@ -198,7 +204,7 @@
 
             <!-- Профіль улюбленця показує фото, характеристики та останні показники. -->
             <article class="card flex flex-wrap items-center gap-x-6 gap-y-4 group" id="profile" data-aos="fade-up">
-              <figure class="h-pet w-pet overflow-hidden rounded-xl"><img class="h-full w-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105" src="assets/images/mars.png" alt="Портрет вельш-коргі" width="154" height="126" loading="lazy"></figure>
+              <figure class="h-pet w-pet overflow-hidden rounded-xl"><img class="h-full w-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105" src="assets/images/mars.webp" alt="Портрет вельш-коргі" width="669" height="457" loading="lazy"></figure>
               <div class="grid flex-pet gap-1">
                 <h3 class="font-sans text-heading3 font-semibold text-text">Марс</h3>
                 <p class="text-muted text-small">Вельш-коргі · хлопчик · 3 роки</p>
@@ -265,8 +271,8 @@
                 <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="prev-weight" name="prev-weight" min="1" max="60" step="0.1" required value="11.2" inputmode="decimal" aria-describedby="prev-source-note error-prev-weight" aria-invalid="false">
                 <p id="prev-source-note" class="text-small text-muted" aria-live="polite"></p>
                 <div class="flex flex-wrap gap-2">
-                  <button class="inline-flex min-h-11 items-center rounded-lg px-2 text-small font-semibold text-primary underline underline-offset-2 transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2" type="button" id="prev-unlock-btn">Змінити вручну</button>
-                  <button class="hidden inline-flex min-h-11 items-center rounded-lg px-2 text-small font-semibold text-primary underline underline-offset-2 transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2" type="button" id="prev-lock-btn">Брати з журналу</button>
+                  <button class="inline-flex min-h-11 items-center rounded-lg px-2 text-small font-semibold text-primary underline underline-offset-2 transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" type="button" id="prev-unlock-btn">Змінити вручну</button>
+                  <button class="hidden inline-flex min-h-11 items-center rounded-lg px-2 text-small font-semibold text-primary underline underline-offset-2 transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" type="button" id="prev-lock-btn">Брати з журналу</button>
                 </div>
                 <p id="error-prev-weight" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
               </div>
@@ -331,7 +337,7 @@
             </form>
 
             <div class="grid content-start gap-4">
-              <div id="result" class="card grid gap-4" aria-live="polite">
+              <div id="result" class="card grid gap-4" aria-live="polite" aria-atomic="true">
                 <h3 class="font-sans text-heading3 font-semibold text-text">Результат перевірки</h3>
                 <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <div>
@@ -392,7 +398,7 @@
       <section class="py-12 lg:py-16" aria-labelledby="story-title">
         <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
           <figure class="grid items-center gap-8 rounded-card bg-secondary-soft p-6 tablet:grid-cols-story tablet:p-8 group">
-            <div class="overflow-hidden rounded-xl"><img class="aspect-story w-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105" src="assets/images/testimonial.png" alt="Олена обіймає Марса на дивані" loading="lazy"></div>
+            <div class="overflow-hidden rounded-xl"><img class="aspect-story w-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105" src="assets/images/testimonial.webp" alt="Олена обіймає Марса на дивані" width="436" height="703" loading="lazy"></div>
             <div class="grid gap-4">
               <!-- Заголовок секції узгоджує історію з ієрархією h1–h3 сторінки. -->
               <h2 class="font-sans text-caption font-semibold text-secondary-strong" id="story-title">Історія Олени та Марса</h2>
@@ -425,11 +431,14 @@
             <div class="grid content-start gap-4">
               <address class="not-italic text-muted">Чудове місце куди можна прийти зі своїм улюбленцем.</address>
               <p class="text-muted">Електронна пошта: <a class="font-semibold text-primary no-underline hover:underline" href="mailto:hello@pukhnastyi.ua">hello@pukhnastyi.ua</a></p>
-              <a class="inline-flex min-h-11 items-center font-semibold text-primary text-small no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active" href="https://www.google.com/maps?q=49.800534347702744,24.016292400604332" target="_blank" rel="noopener noreferrer">Відкрити в Google Maps</a>
+              <a class="inline-flex min-h-11 items-center font-semibold text-primary text-small no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active" href="https://www.google.com/maps?q=49.800534347702744,24.016292400604332" target="_blank" rel="noopener noreferrer">Відкрити в Google Maps<span class="sr-only"> (відкриється в новій вкладці)</span></a>
             </div>
             <!-- ===== МЕДІА: карта Google Maps (початок) ===== -->
             <div class="min-w-0">
-              <iframe class="h-72 md:h-96 w-full rounded-xl shadow-lg border-0" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d992.8870836920017!2d24.016292400604332!3d49.800534347702744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473ae70072381c0b%3A0x15fb5f6197d72adb!2z0JrQsNGH0LjQvdC1INC-0LfQtdGA0L4!5e0!3m2!1suk!2sua!4v1793540217365!5m2!1suk!2sua" title="Карта місця, куди можна прийти з улюбленцем" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <button type="button" class="embed-facade flex h-72 w-full items-center justify-center rounded-xl bg-secondary-soft text-secondary-strong md:h-96" data-embed-target="mapEmbed" data-embed-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d992.8870836920017!2d24.016292400604332!3d49.800534347702744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473ae70072381c0b%3A0x15fb5f6197d72adb!2z0JrQsNGH0LjQvdC1INC-0LfQtdGA0L4!5e0!3m2!1suk!2sua!4v1793540217365!5m2!1suk!2sua" aria-label="Завантажити карту Google Maps">
+                <span class="btn btn--outline">Завантажити карту</span>
+              </button>
+              <div id="mapEmbed" class="hidden h-72 w-full md:h-96"></div>
             </div>
             <!-- ===== МЕДІА: карта Google Maps (кінець) ===== -->
           </div>
@@ -447,7 +456,7 @@
                 <p id="feedback-email-error" class="hidden text-small text-red-700 peer-aria-[invalid=true]:block">Введіть коректну електронну адресу.</p>
               </div>
               <div class="grid content-start gap-1">
-                <label class="text-small font-semibold" for="feedback-phone">Телефон</label>
+                <label class="text-small font-semibold" for="feedback-phone">Телефон <span class="text-muted">(необов’язково)</span></label>
                 <input id="feedback-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="feedback-phone-error" class="peer min-h-12 w-full rounded-lg border border-border-strong bg-white px-4 py-3 text-base text-text transition-colors hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary-soft aria-[invalid=true]:border-red-600 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-200 data-[state=success]:border-success data-[state=success]:ring-2 data-[state=success]:ring-success-bg">
                 <p id="feedback-phone-error" class="hidden text-small text-red-700 peer-aria-[invalid=true]:block">Перевірте номер телефону.</p>
               </div>
@@ -463,9 +472,9 @@
                   <p id="feedback-privacy-error" class="hidden basis-full text-small text-red-700 peer-aria-[invalid=true]:block">Потрібно надати згоду з політикою конфіденційності.</p>
                 </div>
               </div>
-              <button type="submit" class="min-h-12 w-full rounded-xl bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-soft active:bg-primary-active md:col-span-2">Надіслати</button>
+              <button type="submit" class="min-h-12 w-full rounded-xl bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary focus-visible:ring-offset-2 active:bg-primary-active md:col-span-2">Надіслати</button>
             </form>
-            <dialog id="feedbackSuccessDialog" class="fixed inset-0 m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-white p-0 text-text shadow-2xl backdrop:bg-text/60" aria-labelledby="feedback-success-title" aria-describedby="feedback-success-description" aria-modal="true">
+            <dialog id="feedbackSuccessDialog" class="fixed inset-0 m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-white p-0 text-text shadow-2xl backdrop:bg-text/60" aria-labelledby="feedback-success-title" aria-describedby="feedback-success-description">
               <div class="grid justify-items-center gap-4 p-6 text-center sm:p-8">
                 <svg class="h-12 w-12 text-success" aria-hidden="true" viewBox="0 0 24 24" fill="none">
                   <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"></circle>
@@ -473,7 +482,7 @@
                 </svg>
                 <h3 id="feedback-success-title" class="font-sans text-heading3 font-semibold">Дякуємо!</h3>
                 <p id="feedback-success-description" class="text-muted">Форму успішно перевірено. Дякуємо, що поділилися своїми очікуваннями від програми.</p>
-                <button id="feedbackSuccessClose" type="button" autofocus class="min-h-12 w-full rounded-xl bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-soft active:bg-primary-active sm:w-auto">Закрити</button>
+                <button id="feedbackSuccessClose" type="button" autofocus class="min-h-12 w-full rounded-xl bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary focus-visible:ring-offset-2 active:bg-primary-active sm:w-auto">Закрити</button>
               </div>
             </dialog>
           </div>
@@ -499,19 +508,45 @@
         <p class="text-muted text-small tablet:col-span-full">© 2026 Пухнастий друг · <a href="mailto:hello@pukhnastyi.ua" class="text-primary">hello@pukhnastyi.ua</a> · Щоденник не замінює консультацію ветеринара.</p>
       </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
     <script>
       document.addEventListener('DOMContentLoaded', function () {
-        if (typeof AOS === 'undefined') return;
-        AOS.init({
-          duration: 700,
-          easing: 'ease-out-cubic',
-          once: true,
-          offset: 80,
-          disable: function () {
-            return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          }
+        document.querySelectorAll('[data-embed-src]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            const target = document.getElementById(button.dataset.embedTarget);
+            if (!target) return;
+
+            const iframe = document.createElement('iframe');
+            iframe.className = 'block h-full w-full border-0';
+            iframe.src = button.dataset.embedSrc;
+            iframe.loading = 'eager';
+            iframe.allowFullscreen = true;
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+
+            if (button.dataset.embedTarget === 'videoEmbed') {
+              iframe.title = 'Відео про важливість регулярного зважування улюбленців';
+              iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            } else {
+              iframe.title = 'Карта місця, куди можна прийти з улюбленцем';
+            }
+
+            target.replaceChildren(iframe);
+            target.classList.remove('hidden');
+            button.remove();
+          });
         });
+
+        if (typeof AOS !== 'undefined') {
+          AOS.init({
+            duration: 700,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 80,
+            disable: function () {
+              return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            }
+          });
+        }
       });
     </script>
     <script src="js/validation.js" defer></script>

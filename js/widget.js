@@ -978,6 +978,7 @@
   }
 
   function addLogEntry() {
+    flushScheduledRender();
     const values = getValidatedValues();
     if (!values) {
       render();
@@ -1092,6 +1093,7 @@
   }
 
   function resetForm() {
+    flushScheduledRender();
     log.splice(
       0,
       log.length,
@@ -1129,6 +1131,25 @@
     render();
   }
 
+  let renderFrame = null;
+
+  function scheduleRender() {
+    if (renderFrame !== null) {
+      return;
+    }
+    renderFrame = requestAnimationFrame(() => {
+      renderFrame = null;
+      render();
+    });
+  }
+
+  function flushScheduledRender() {
+    if (renderFrame !== null) {
+      cancelAnimationFrame(renderFrame);
+      renderFrame = null;
+    }
+  }
+
   for (const id of [
     "prev-weight",
     "curr-weight",
@@ -1137,12 +1158,13 @@
     "range-max",
   ]) {
     fields[id].addEventListener("input", () => {
-      render();
+      scheduleRender();
     });
   }
 
   for (const [id, field] of Object.entries(fields)) {
     field.addEventListener("blur", () => {
+      flushScheduledRender();
       touched.add(id);
       render();
     });
@@ -1150,11 +1172,11 @@
 
   elements.sensitivity.addEventListener("change", () => {
     touched.add("sensitivity");
-    render();
+    scheduleRender();
   });
   elements["same-time"].addEventListener("change", () => {
     touched.add("same-time");
-    render();
+    scheduleRender();
   });
   elements["prev-unlock-btn"].addEventListener("click", () => {
     previousWeightManual = true;
@@ -1162,6 +1184,7 @@
     elements["prev-weight"].focus();
   });
   elements["prev-lock-btn"].addEventListener("click", () => {
+    flushScheduledRender();
     previousWeightManual = false;
     syncPreviousWeight();
     touched.delete("prev-weight");
@@ -1173,6 +1196,7 @@
   });
   elements["weight-form"].addEventListener("submit", (event) => {
     event.preventDefault();
+    flushScheduledRender();
     for (const id of validationFieldIds) {
       touched.add(id);
     }
@@ -1191,6 +1215,7 @@
   if (chartFeatureAvailable) {
     chartElements["add-log-btn"].addEventListener("click", addLogEntry);
     chartElements["clear-log-btn"].addEventListener("click", () => {
+      flushScheduledRender();
       log.length = 0;
       elements["weighing-date"].value = localDateString(new Date());
       previousWeightManual = false;

@@ -1,8 +1,10 @@
-document.addEventListener('DOMContentLoaded', function () {
   const swiperEl = document.querySelector('.reviews-swiper');
-  if (!swiperEl || typeof Swiper === 'undefined') return;
-
-  new Swiper('.reviews-swiper', {
+  if (!swiperEl || typeof Swiper === 'undefined') {
+    if (!swiperEl) {
+      console.warn('Reviews slider stopped: missing .reviews-swiper.');
+    }
+  } else {
+  new Swiper(swiperEl, {
     loop: true,
     grabCursor: true,
     keyboard: { enabled: true },
@@ -26,4 +28,4 @@ document.addEventListener('DOMContentLoaded', function () {
       1024: { slidesPerView: 3, spaceBetween: 24 },
     },
   });
-});
+  }
