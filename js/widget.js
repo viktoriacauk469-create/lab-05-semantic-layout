@@ -20,6 +20,12 @@
 
   const requiredIds = [
     "weight-form",
+    "weight-unit",
+    "weight-check-title",
+    "weight-chart-caption",
+    "prev-weight-unit",
+    "curr-weight-unit",
+    "range-weight-unit",
     "prev-weight",
     "curr-weight",
     "weighing-date",
@@ -158,6 +164,13 @@
     weightKg: entry.weightKg,
     date: entry.date,
   }));
+  let resetLog = sampleLog.map((entry) => ({ ...entry }));
+  let activeProfileId = "demo-mars";
+  let activePetName = "Марс";
+  let useDemoSampleLog = true;
+  let resetUsesDemoSampleLog = true;
+  let initialHealthyMinKg = 10;
+  let initialHealthyMaxKg = 13;
   elements["weighing-date"].value = initialDate;
   let previousWeightManual = false;
   let warnedInvalidPreviousWeight = false;
@@ -184,6 +197,13 @@
     sensitivity: elements.sensitivity,
     "same-time": elements["same-time"],
   };
+  const weightFieldIds = [
+    "prev-weight",
+    "curr-weight",
+    "range-min",
+    "range-max",
+  ];
+  let unit = elements["weight-unit"].value;
   const touched = new Set();
   const notes = new Map();
   const validationFieldIds = [
@@ -195,8 +215,49 @@
     "sensitivity",
   ];
 
+  function updateUnitControls() {
+    const isGrams = unit === "g";
+    const label = isGrams ? "г" : "кг";
+    for (const id of [
+      "prev-weight-unit",
+      "curr-weight-unit",
+      "range-weight-unit",
+    ]) {
+      elements[id].textContent = label;
+    }
+
+    for (const id of weightFieldIds) {
+      fields[id].min = isGrams ? "1000" : "1";
+      fields[id].max = isGrams ? "60000" : "60";
+      fields[id].step = isGrams ? "100" : "0.1";
+      fields[id].inputMode = isGrams ? "numeric" : "decimal";
+    }
+  }
+
+  function convertWeightFields(nextUnit) {
+    if (nextUnit === unit) {
+      return;
+    }
+
+    for (const id of weightFieldIds) {
+      const field = fields[id];
+      const raw = field.value.trim();
+      const value = Number(raw);
+      if (!raw || !Number.isFinite(value)) {
+        continue;
+      }
+      const converted =
+        unit === "kg" ? value * 1000 : value / 1000;
+      field.value = String(
+        Number(converted.toFixed(nextUnit === "g" ? 0 : 3)),
+      );
+    }
+  }
+
+  updateUnitControls();
+
   // Додаємо окремі ненав'язливі повідомлення про округлення.
-  for (const id of ["prev-weight", "curr-weight", "range-min", "range-max"]) {
+  for (const id of weightFieldIds) {
     const note = document.createElement("p");
     note.id = `note-${id}`;
     note.className = "hidden text-small text-muted";
@@ -217,17 +278,20 @@
     const raw = field.value.trim();
     const value = Number(raw);
     const hasNumber = raw !== "" && Number.isFinite(value);
-    const scaled = hasNumber ? Number(value * 10) : Number.NaN;
+    const valueKg = unit === "g" ? value / 1000 : value;
+    const scaled = hasNumber ? Number(valueKg * 10) : Number.NaN;
     const roundedTenths = Number.isFinite(scaled) ? Math.round(scaled) : Number.NaN;
     const tenths = Number.isFinite(roundedTenths) ? Number(roundedTenths) : null;
     const roundedKg = tenths === null ? null : Number(tenths / 10);
 
     return {
       raw,
-      value,
+      value: valueKg,
       tenths,
       roundedKg,
-      hasExtraDecimals: hasNumber && decimalPlaces(raw) > 1,
+      hasExtraDecimals:
+        hasNumber &&
+        (unit === "g" ? value % 100 !== 0 : decimalPlaces(raw) > 1),
     };
   }
 
@@ -264,7 +328,9 @@
 
   function weightError(weight) {
     if (weight.raw === "") {
-      return "Введіть вагу в кілограмах.";
+      return unit === "g"
+        ? "Введіть вагу в грамах."
+        : "Введіть вагу в кілограмах.";
     }
     if (
       !Number.isFinite(weight.value) ||
@@ -273,7 +339,9 @@
       !Number.isFinite(weight.tenths) ||
       !Number.isFinite(weight.roundedKg)
     ) {
-      return "Вага має бути від 1 до 60 кг.";
+      return unit === "g"
+        ? "Вага має бути від 1000 до 60000 г."
+        : "Вага має бути від 1 до 60 кг.";
     }
     return "";
   }
@@ -364,10 +432,17 @@
     warnedInvalidPreviousWeight = false;
     if (!previousWeightManual) {
       const roundedWeight = Math.round(latestWeight * 10) / 10;
-      const inputWeight = formatNumber(roundedWeight, 1, false);
+      const displayedWeight =
+        unit === "g" ? Math.round(roundedWeight * 1000) : roundedWeight;
+      const inputWeight = formatNumber(
+        displayedWeight,
+        unit === "g" ? 0 : 1,
+        false,
+      );
       field.value = inputWeight === null ? "" : inputWeight.replace(",", ".");
       setReadOnly(true);
-      sourceNote.textContent = `Береться з останнього запису журналу (День ${formatChartNumber(latestEntry.day)}: ${formatNumber(roundedWeight, 1, false)} кг)`;
+      const displayedUnit = unit === "g" ? "г" : "кг";
+      sourceNote.textContent = `Береться з останнього запису журналу (День ${formatChartNumber(latestEntry.day)}: ${formatNumber(displayedWeight, unit === "g" ? 0 : 1, false)} ${displayedUnit})`;
       unlockButton.classList.remove("hidden");
       lockButton.classList.add("hidden");
       return;
@@ -777,7 +852,7 @@
       log.length > 0
         ? `Журнал містить ${countLabel}. Останнє зважування ${latestDate}: ${formatChartNumber(latestPoint.weightKg)} кг, ${latestStatus} ${rangeLabel}.`
         : `Показано ${countLabel}. Останнє зважування ${latestDate}: ${formatChartNumber(latestPoint.weightKg)} кг, ${latestStatus} ${rangeLabel}.`;
-    svg.setAttribute("aria-label", `Динаміка ваги Марса. ${summary}`);
+    svg.setAttribute("aria-label", `Динаміка ваги ${activePetName}. ${summary}`);
 
     const band = createSvgElement("rect", "fill-secondary-soft");
     const bandTop = scaleY(maxKg);
@@ -1029,6 +1104,8 @@
     if (sampleNote) {
       sampleNote.classList.add("hidden");
     }
+    useDemoSampleLog = false;
+    dispatchWeightLogChanged();
     elements["weighing-date"].value = addDaysToDate(
       values.weighingDate,
       14,
@@ -1092,26 +1169,77 @@
     return values;
   }
 
+  function dispatchWeightLogChanged() {
+    const inputs = readInputs();
+    window.dispatchEvent(
+      new CustomEvent("pet-weight-log-changed", {
+        detail: {
+          profileId: activeProfileId,
+          weightLog: useDemoSampleLog
+            ? null
+            : log.map((entry) => ({ ...entry })),
+          latest: log.length > 0 ? { ...log[log.length - 1] } : null,
+          minKg:
+            !weightError(inputs.min) && Number.isFinite(inputs.min.roundedKg)
+              ? inputs.min.roundedKg
+              : null,
+          maxKg:
+            !weightError(inputs.max) && Number.isFinite(inputs.max.roundedKg)
+              ? inputs.max.roundedKg
+              : null,
+        },
+      }),
+    );
+  }
+
+  function dispatchProfileRangeChanged() {
+    const inputs = readInputs();
+    if (
+      weightError(inputs.min) ||
+      weightError(inputs.max) ||
+      inputs.min.tenths >= inputs.max.tenths
+    ) {
+      return;
+    }
+    initialHealthyMinKg = inputs.min.roundedKg;
+    initialHealthyMaxKg = inputs.max.roundedKg;
+    window.dispatchEvent(
+      new CustomEvent("pet-weight-range-changed", {
+        detail: {
+          profileId: activeProfileId,
+          minKg: inputs.min.roundedKg,
+          maxKg: inputs.max.roundedKg,
+        },
+      }),
+    );
+  }
+
   function resetForm() {
     flushScheduledRender();
     log.splice(
       0,
       log.length,
-      ...sampleLog.map((entry) => ({
-        day: entry.day,
-        weightKg: entry.weightKg,
-        date: entry.date,
-      })),
+      ...resetLog.map((entry) => ({ ...entry })),
     );
+    useDemoSampleLog = resetUsesDemoSampleLog;
     if (sampleNote) {
-      sampleNote.classList.remove("hidden");
+      sampleNote.classList.toggle("hidden", !useDemoSampleLog);
     }
     previousWeightManual = false;
     elements["weight-form"].reset();
-    elements["curr-weight"].value = "11.5";
-    elements["weighing-date"].value = localDateString(new Date());
-    elements["range-min"].value = "10";
-    elements["range-max"].value = "13";
+    unit = elements["weight-unit"].value;
+    updateUnitControls();
+    elements["prev-weight"].value = "";
+    elements["curr-weight"].value =
+      activeProfileId === "demo-mars" ? "11.5" : "";
+    elements["weighing-date"].value =
+      log.length > 0
+        ? addDaysToDate(log[log.length - 1].date, 14)
+        : localDateString(new Date());
+    elements["range-min"].value =
+      Number.isFinite(initialHealthyMinKg) ? String(initialHealthyMinKg) : "";
+    elements["range-max"].value =
+      Number.isFinite(initialHealthyMaxKg) ? String(initialHealthyMaxKg) : "";
     elements.sensitivity.value = "3";
     elements["same-time"].checked = true;
     touched.clear();
@@ -1128,6 +1256,7 @@
       note.textContent = "";
       note.classList.add("hidden");
     }
+    dispatchWeightLogChanged();
     render();
   }
 
@@ -1167,6 +1296,9 @@
       flushScheduledRender();
       touched.add(id);
       render();
+      if (id === "range-min" || id === "range-max") {
+        dispatchProfileRangeChanged();
+      }
     });
   }
 
@@ -1177,6 +1309,92 @@
   elements["same-time"].addEventListener("change", () => {
     touched.add("same-time");
     scheduleRender();
+  });
+  elements["weight-unit"].addEventListener("change", () => {
+    flushScheduledRender();
+    const nextUnit = elements["weight-unit"].value;
+    convertWeightFields(nextUnit);
+    unit = nextUnit;
+    updateUnitControls();
+    render();
+  });
+  window.addEventListener("pet-profile-changed", (event) => {
+    const profile = event.detail || {};
+    if (
+      typeof profile.id !== "string" ||
+      typeof profile.name !== "string" ||
+      !(
+        profile.weightLog === null ||
+        (Array.isArray(profile.weightLog) &&
+          profile.weightLog.every(
+            (entry) =>
+              entry &&
+              Number.isFinite(entry.day) &&
+              Number.isFinite(entry.weightKg) &&
+              dateEpochDay(entry.date) !== null,
+          ))
+      )
+    ) {
+      console.error("Weight widget received invalid pet profile data.");
+      return;
+    }
+
+    flushScheduledRender();
+    activeProfileId = profile.id;
+    activePetName = profile.name;
+    elements["weight-check-title"].textContent =
+      `Перевірте динаміку ваги ${activePetName}`;
+    elements["weight-chart-caption"].textContent =
+      `Динаміка ваги ${activePetName}`;
+
+    useDemoSampleLog =
+      activeProfileId === "demo-mars" && profile.weightLog === null;
+    const selectedLog =
+      useDemoSampleLog ? sampleLog : profile.weightLog || [];
+    log.splice(0, log.length, ...selectedLog.map((entry) => ({ ...entry })));
+    resetLog = log.map((entry) => ({ ...entry }));
+    resetUsesDemoSampleLog = useDemoSampleLog;
+    initialHealthyMinKg = Number.isFinite(profile.healthyMinKg)
+      ? profile.healthyMinKg
+      : null;
+    initialHealthyMaxKg = Number.isFinite(profile.healthyMaxKg)
+      ? profile.healthyMaxKg
+      : null;
+
+    elements["weight-unit"].value = "kg";
+    unit = "kg";
+    updateUnitControls();
+    elements["prev-weight"].value = "";
+    elements["curr-weight"].value =
+      activeProfileId === "demo-mars" ? "11.5" : "";
+    elements["weighing-date"].value =
+      log.length > 0
+        ? addDaysToDate(log[log.length - 1].date, 14)
+        : localDateString(new Date());
+    elements["range-min"].value =
+      initialHealthyMinKg === null ? "" : String(initialHealthyMinKg);
+    elements["range-max"].value =
+      initialHealthyMaxKg === null ? "" : String(initialHealthyMaxKg);
+    elements.sensitivity.value = "3";
+    elements["same-time"].checked = true;
+    previousWeightManual = false;
+    touched.clear();
+
+    clearError(elements["prev-weight"], elements["error-prev-weight"]);
+    clearError(elements["curr-weight"], elements["error-curr-weight"]);
+    clearError(elements["weighing-date"], elements["error-days"]);
+    clearError(elements["range-min"], elements["error-range"]);
+    elements["range-max"].setAttribute("aria-invalid", "false");
+    clearError(elements.sensitivity, elements["error-sensitivity"]);
+    clearError(elements["same-time"], elements["error-same-time"]);
+    for (const note of notes.values()) {
+      note.textContent = "";
+      note.classList.add("hidden");
+    }
+    if (sampleNote) {
+      sampleNote.classList.toggle("hidden", !useDemoSampleLog);
+    }
+    render();
   });
   elements["prev-unlock-btn"].addEventListener("click", () => {
     previousWeightManual = true;
@@ -1217,6 +1435,7 @@
     chartElements["clear-log-btn"].addEventListener("click", () => {
       flushScheduledRender();
       log.length = 0;
+      useDemoSampleLog = false;
       elements["weighing-date"].value = localDateString(new Date());
       previousWeightManual = false;
       elements["prev-weight"].value = "";
@@ -1228,6 +1447,7 @@
       if (sampleNote) {
         sampleNote.classList.add("hidden");
       }
+      dispatchWeightLogChanged();
       render();
     });
   } else {
