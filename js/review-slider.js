@@ -8,11 +8,11 @@
     loop: true,
     grabCursor: true,
     keyboard: { enabled: true },
-    a11y: true,
-    autoplay: {
-      delay: 3500,
-      disableOnInteraction: false,
-      pauseOnMouseEnter: true,
+    a11y: {
+      prevSlideMessage: 'Попередній відгук',
+      nextSlideMessage: 'Наступний відгук',
+      paginationBulletMessage: 'Перейти до відгуку {{index}}',
+      slideLabelMessage: 'Відгук {{index}} з {{slidesLength}}',
     },
     pagination: {
       el: '.reviews-pagination',

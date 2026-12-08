@@ -10,7 +10,7 @@
     <link rel="icon" type="image/png" href="assets/images/logo.png">
     <link rel="stylesheet" href="css/output.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
-    <link rel="preload" as="image" href="assets/images/hero-loop.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/images/hero-loop.webp" type="image/webp" fetchpriority="high">
   </head>
   <body class="m-0 bg-background text-text font-sans text-base leading-6">
     <!-- Посилання дає змогу клавіатурою одразу перейти до основного вмісту. -->
@@ -62,21 +62,20 @@
 
     <!-- Закріплена шапка: логотип, навігація між секціями та кнопки входу/демо. -->
     <header class="sticky top-0 z-10 border-b border-border bg-white">
-      <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8 flex min-h-16 flex-wrap items-center gap-x-6 gap-y-2 py-2">
-        <a href="#top" class="inline-flex min-h-11 items-center gap-2 text-lead font-semibold text-text no-underline"><img class="h-9 w-9 object-contain" src="assets/images/logo.png" alt="" width="36" height="36"><span>Пухнастий друг</span></a>
-        <nav class="order-3 w-full overflow-x-auto tablet:order-none tablet:w-auto tablet:flex-1 tablet:overflow-visible" aria-label="Головна навігація">
-          <ul class="flex justify-center gap-6">
-            <li><a href="#features" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Можливості</a></li>
-            <li><a href="#how" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Як це працює</a></li>
-            <li><a href="#weight-check" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Розрахунок ваги</a></li>
-            <li><a href="#video" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Відео</a></li>
-            <li><a href="gallery.html" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Галерея</a></li>
-            <li><a href="reviews.html" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Відгуки</a></li>
-            <li><a href="#contacts" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Контакти</a></li>
-            <li><a href="#faq" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Питання</a></li>
+      <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8 flex min-h-16 flex-wrap items-center gap-x-4 gap-y-2 py-2 lg:flex-nowrap">
+        <a href="#top" class="inline-flex min-h-11 shrink-0 items-center gap-2 text-lead font-semibold text-text no-underline"><img class="h-11 w-11 object-contain" src="assets/images/logo.png" alt="" width="44" height="44"><span>Пухнастий друг</span></a>
+        <nav class="order-3 w-full overflow-x-auto tablet:w-auto tablet:flex-1 tablet:overflow-visible lg:order-none lg:min-w-0 lg:overflow-x-auto" aria-label="Головна навігація">
+          <ul class="flex flex-nowrap justify-between gap-2">
+            <li class="shrink-0"><a href="#features" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Можливості</a></li>
+            <li class="shrink-0"><a href="#how" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Як це працює</a></li>
+            <li class="shrink-0"><a href="#weight-check" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Розрахунок ваги</a></li>
+            <li class="shrink-0"><a href="gallery.html" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Галерея</a></li>
+            <li class="shrink-0"><a href="reviews.html" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Відгуки</a></li>
+            <li class="shrink-0"><a href="#contacts" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Контакти</a></li>
+            <li class="shrink-0"><a href="#faq" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Питання</a></li>
           </ul>
         </nav>
-        <div class="ml-auto flex items-center gap-4">
+        <div class="ml-auto flex shrink-0 items-center gap-4">
           <a href="#" class="inline-flex min-h-11 items-center font-semibold no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active">Увійти</a>
           <a href="#diary" class="btn btn--primary">Почати демо</a>
         </div>
@@ -86,10 +85,10 @@
     <main id="main">
       <!-- Перший екран із фоновим відео, коротким описом сервісу та кнопками переходу. -->
       <section class="grid min-h-hero overflow-hidden bg-tint" id="top" aria-labelledby="hero-title">
-        <div class="relative col-start-1 row-start-1" aria-hidden="true">
-          <video class="col-start-1 row-start-1 h-full w-full object-cover motion-reduce:hidden" width="1276" height="676" controls autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-loop.webp">
-            <source src="assets/video/video_content_demo.webm" type="video/webm">
+        <div class="relative col-start-1 row-start-1">
+          <video class="col-start-1 row-start-1 h-full w-full object-cover motion-reduce:hidden" width="1276" height="676" controls autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-loop.webp" aria-label="Демонстраційне відео щоденника здоров’я улюбленця">
             <source src="assets/video/video_content_demo.mp4" type="video/mp4">
+            <source src="assets/video/video_content_demo.webm" type="video/webm">
           </video>
         </div>
         <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8 z-1 col-start-1 row-start-1 flex items-center py-12">
@@ -116,19 +115,19 @@
           </header>
           <div class="grid grid-cols-features gap-6">
             <article class="card" data-aos="fade-up" data-aos-delay="0">
-              <span class="grid h-14 w-14 place-items-center rounded-xl bg-primary-soft"><img class="h-10 w-10 object-contain" src="assets/icons/icon_2.svg" alt="" width="40" height="40"></span>
+              <span class="grid h-14 w-14 place-items-center rounded-xl bg-primary-soft"><img class="h-10 w-10 object-contain" src="assets/icons/icon_2.webp" alt="" width="154" height="161"></span>
               <h3 class="font-sans text-heading3 font-semibold text-text">Вага під контролем</h3>
               <p class="text-small text-muted">Записуйте зважування, бачте тренд і порівнюйте показники зі здоровою межею улюбленця.</p>
               <p class="text-small font-semibold text-primary">Динаміка замість здогадок</p>
             </article>
             <article class="card" data-aos="fade-up" data-aos-delay="100">
-              <span class="grid h-14 w-14 place-items-center rounded-xl bg-primary-soft"><img class="h-10 w-10 object-contain" src="assets/icons/icon_3.svg" alt="" width="40" height="40"></span>
+              <span class="grid h-14 w-14 place-items-center rounded-xl bg-primary-soft"><img class="h-10 w-10 object-contain" src="assets/icons/icon_3.webp" alt="" width="178" height="170"></span>
               <h3 class="font-sans text-heading3 font-semibold text-text">Раціон без зайвого</h3>
               <p class="text-small text-muted">Плануйте добову норму та відмічайте порції. Знайте, скільки грамів і калорій залишилося на день.</p>
               <p class="text-small font-semibold text-primary">Кожна порція має значення</p>
             </article>
             <article class="card" data-aos="fade-up" data-aos-delay="200">
-              <span class="grid h-14 w-14 place-items-center rounded-xl bg-primary-soft"><img class="h-10 w-10 object-contain" src="assets/icons/icon_1.svg" alt="" width="40" height="40"></span>
+              <span class="grid h-14 w-14 place-items-center rounded-xl bg-primary-soft"><img class="h-10 w-10 object-contain" src="assets/icons/icon_1.webp" alt="" width="630" height="688"></span>
               <h3 class="font-sans text-heading3 font-semibold text-text">Історія вашої турботи</h3>
               <p class="text-small text-muted">Зберігайте щоденні нотатки й звички в одному щоденнику. Важливе легко знайти перед візитом до лікаря.</p>
               <p class="text-small font-semibold text-primary">Менше тривоги, більше ясності</p>
@@ -204,7 +203,7 @@
 
             <!-- Профіль улюбленця показує фото, характеристики та останні показники. -->
             <article class="card flex flex-wrap items-center gap-x-6 gap-y-4 group" id="profile" data-aos="fade-up">
-              <figure class="h-pet w-pet overflow-hidden rounded-xl"><img class="h-full w-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105" src="assets/images/mars.webp" alt="Портрет вельш-коргі" width="669" height="457" loading="lazy"></figure>
+              <figure class="h-pet w-pet overflow-hidden rounded-xl"><picture class="block h-full w-full"><source srcset="assets/images/mars.webp" type="image/webp"><img class="h-full w-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105" src="assets/images/mars.png" alt="Портрет вельш-коргі" width="669" height="457" loading="lazy"></picture></figure>
               <div class="grid flex-pet gap-1">
                 <h3 class="font-sans text-heading3 font-semibold text-text">Марс</h3>
                 <p class="text-muted text-small">Вельш-коргі · хлопчик · 3 роки</p>
@@ -398,7 +397,7 @@
       <section class="py-12 lg:py-16" aria-labelledby="story-title">
         <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
           <figure class="grid items-center gap-8 rounded-card bg-secondary-soft p-6 tablet:grid-cols-story tablet:p-8 group">
-            <div class="overflow-hidden rounded-xl"><img class="aspect-story w-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105" src="assets/images/testimonial.webp" alt="Олена обіймає Марса на дивані" width="436" height="703" loading="lazy"></div>
+            <div class="overflow-hidden rounded-xl"><picture class="block"><source srcset="assets/images/testimonial.webp" type="image/webp"><img class="aspect-story w-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105" src="assets/images/testimonial.png" alt="Олена обіймає Марса на дивані" width="436" height="703" loading="lazy"></picture></div>
             <div class="grid gap-4">
               <!-- Заголовок секції узгоджує історію з ієрархією h1–h3 сторінки. -->
               <h2 class="font-sans text-caption font-semibold text-secondary-strong" id="story-title">Історія Олени та Марса</h2>
@@ -430,8 +429,8 @@
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="grid content-start gap-4">
               <address class="not-italic text-muted">Чудове місце куди можна прийти зі своїм улюбленцем.</address>
-              <p class="text-muted">Електронна пошта: <a class="font-semibold text-primary no-underline hover:underline" href="mailto:hello@pukhnastyi.ua">hello@pukhnastyi.ua</a></p>
-              <a class="inline-flex min-h-11 items-center font-semibold text-primary text-small no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active" href="https://www.google.com/maps?q=49.800534347702744,24.016292400604332" target="_blank" rel="noopener noreferrer">Відкрити в Google Maps<span class="sr-only"> (відкриється в новій вкладці)</span></a>
+              <p class="text-muted">Електронна пошта: <a class="font-semibold text-primary underline underline-offset-2 hover:text-primary-hover" href="mailto:hello@pukhnastyi.ua">hello@pukhnastyi.ua</a></p>
+              <a class="inline-flex min-h-11 items-center font-semibold text-primary text-small underline underline-offset-2 transition-colors duration-200 hover:text-primary-hover active:text-primary-active" href="https://www.google.com/maps?q=49.800534347702744,24.016292400604332" target="_blank" rel="noopener noreferrer">Відкрити в Google Maps<span class="sr-only"> (відкриється в новій вкладці)</span></a>
             </div>
             <!-- ===== МЕДІА: карта Google Maps (початок) ===== -->
             <div class="min-w-0">
@@ -505,7 +504,7 @@
       <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8 grid gap-6 tablet:grid-cols-footer">
         <section aria-label="Про щоденник"><a href="#top" class="mb-2 inline-flex min-h-11 items-center gap-2 text-lead font-semibold text-text no-underline"><span>Пухнастий друг</span></a><p class="text-muted">Більше спокою вам. Більше здорових днів вашому другу.</p></section>
         <nav aria-label="Допоміжна навігація"><ul class="flex flex-wrap gap-6"><li><a href="#" class="inline-flex min-h-11 items-center text-small text-muted no-underline transition-colors duration-200 hover:text-primary">Про нас</a></li><li><a href="#" class="inline-flex min-h-11 items-center text-small text-muted no-underline transition-colors duration-200 hover:text-primary">Підтримка</a></li><li><a href="#" class="inline-flex min-h-11 items-center text-small text-muted no-underline transition-colors duration-200 hover:text-primary">Конфіденційність</a></li></ul></nav>
-        <p class="text-muted text-small tablet:col-span-full">© 2026 Пухнастий друг · <a href="mailto:hello@pukhnastyi.ua" class="text-primary">hello@pukhnastyi.ua</a> · Щоденник не замінює консультацію ветеринара.</p>
+        <p class="text-muted text-small tablet:col-span-full">© 2026 Пухнастий друг · <a href="mailto:hello@pukhnastyi.ua" class="text-primary underline underline-offset-2">hello@pukhnastyi.ua</a> · Щоденник не замінює консультацію ветеринара.</p>
       </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
