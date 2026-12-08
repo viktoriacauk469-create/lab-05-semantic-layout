@@ -77,7 +77,7 @@
         </nav>
         <div class="ml-auto flex shrink-0 items-center gap-4">
           <a href="#" class="inline-flex min-h-11 items-center font-semibold no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active">Увійти</a>
-          <a href="#diary" class="btn btn--primary">Почати демо</a>
+          <button id="register-owner-button" type="button" class="btn btn--primary">Зареєструватися</button>
         </div>
       </div>
     </header>
@@ -97,7 +97,7 @@
             <h1 class="font-sans text-heading1 font-extrabold" id="hero-title">Здорові звички. Щасливий пухнастий друг.</h1>
             <p class="max-w-lead text-lead text-muted">Вага, раціон і щоденна турбота — в одному місці. Помічайте зміни вчасно та даруйте своєму другу більше здорових днів.</p>
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <a href="#diary" class="btn btn--primary"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-plus"></use></svg> Створити щоденник</a>
+              <button id="hero-register-owner-button" type="button" class="btn btn--primary"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-plus"></use></svg> <span id="hero-register-owner-label">Зареєструватися</span></button>
               <a href="#how" class="btn btn--outline">Як це працює</a>
             </div>
             <p class="flex items-center gap-2 text-small text-muted"><span class="flex-none text-primary"><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-circle-check"></use></svg></span> Безкоштовно · без картки · з увагою до приватності</p>
@@ -169,9 +169,23 @@
       </div>
     </section>
 
-      <!-- Демонстраційний макет щоденника: меню розділів і панель даних улюбленця. -->
-      <section class="py-12 lg:py-16 bg-tint" id="diary" aria-labelledby="diary-title">
-        <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8 grid items-start gap-6 wide:grid-cols-diary">
+      <!-- Доступ до щоденника відкривається після реєстрації власника та створення профілю улюбленця. -->
+      <section class="py-12 lg:py-16 bg-tint" id="diary" aria-label="Щоденник улюбленця">
+        <div id="owner-required-state" class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
+          <div class="card grid gap-4">
+            <h2 id="owner-required-heading" class="font-sans text-heading2 font-bold">Спершу створіть профіль власника</h2>
+            <p class="text-muted">Після реєстрації ви зможете додати профілі улюбленців і вести їхні щоденники.</p>
+            <div><button id="register-owner-from-gate" type="button" class="btn btn--primary">Зареєструватися</button></div>
+          </div>
+        </div>
+        <div id="first-pet-required-state" class="hidden mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8" hidden>
+          <div class="card grid gap-4">
+            <h2 id="first-pet-required-heading" class="font-sans text-heading2 font-bold">Профіль власника створено</h2>
+            <p class="text-muted">Додайте першого улюбленця, щоб створити його щоденник.</p>
+            <div><button id="create-first-pet" type="button" class="btn btn--primary">Додати улюбленця</button></div>
+          </div>
+        </div>
+        <div id="pet-diary-content" class="hidden mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8 grid items-start gap-6 wide:grid-cols-diary" hidden>
           <!-- Бічне меню переходить до профілю, ваги та харчування в межах макета. -->
           <aside class="grid gap-4 rounded-card bg-white p-4 shadow-card" aria-label="Мій простір">
             <nav aria-label="Розділи щоденника">
@@ -207,7 +221,6 @@
                 <div class="grid min-w-0 flex-1 gap-1">
                   <label class="text-small font-semibold" for="pet-profile-select">Профіль улюбленця</label>
                   <select id="pet-profile-select" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
-                    <option value="demo-mars">Марс — демо</option>
                   </select>
                 </div>
                 <button id="add-pet-profile" type="button" class="btn btn--primary btn--sm"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-plus"></use></svg> Додати улюбленця</button>
@@ -282,14 +295,15 @@
             <button id="close-pet-profile-dialog" type="button" class="btn btn--outline btn--sm">Закрити</button>
           </div>
           <form id="pet-profile-form" class="grid gap-5">
-            <fieldset class="grid gap-4">
+            <fieldset id="owner-profile-fields" class="grid gap-4">
               <legend class="text-small font-semibold">Дані власника</legend>
               <div class="grid gap-4 sm:grid-cols-2">
                 <div class="grid gap-1"><label class="text-small font-medium" for="owner-name">Ім’я</label><input id="owner-name" name="owner-name" type="text" maxlength="80" autocomplete="name" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
                 <div class="grid gap-1"><label class="text-small font-medium" for="owner-email">Електронна пошта</label><input id="owner-email" name="owner-email" type="email" maxlength="254" autocomplete="email" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
               </div>
+              <p class="text-small text-muted">Це прототип: дані зберігаються лише в цьому браузері й не створюють онлайн-акаунт.</p>
             </fieldset>
-            <fieldset class="grid gap-4">
+            <fieldset id="pet-profile-fields" class="grid gap-4">
               <legend class="text-small font-semibold">Дані улюбленця</legend>
               <div class="grid gap-4 sm:grid-cols-2">
                 <div class="grid gap-1"><label class="text-small font-medium" for="pet-name">Ім’я улюбленця</label><input id="pet-name" name="pet-name" type="text" maxlength="80" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
@@ -312,13 +326,13 @@
             <p id="pet-profile-form-status" class="hidden text-small badge--warning rounded-lg px-4 py-2" role="status" aria-live="polite"></p>
             <div class="flex flex-wrap justify-end gap-3">
               <button id="cancel-pet-profile" type="button" class="btn btn--outline">Скасувати</button>
-              <button id="save-pet-profile" type="submit" class="btn btn--primary">Зберегти профіль</button>
+              <button id="save-pet-profile" type="submit" class="btn btn--primary">Створити профіль</button>
             </div>
           </form>
         </div>
       </dialog>
 
-      <section class="py-12 lg:py-16" id="weight-check" aria-labelledby="weight-check-title">
+      <section class="hidden py-12 lg:py-16" id="weight-check" aria-labelledby="weight-check-title" hidden>
         <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
           <header class="mb-8 grid max-w-section gap-2">
             <p class="text-caption font-semibold text-primary">Інструмент для щоденника</p>
@@ -566,7 +580,7 @@
         <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
           <div class="flex flex-wrap items-center justify-between gap-6 rounded-card bg-primary p-8 text-white">
             <header><h2 class="mb-2 max-w-cta font-sans text-heading2 font-bold text-white" id="cta-title">Почніть із маленького запису. Продовжіть великою турботою.</h2><p>Вашому другу потрібні ви. А вам — трохи більше ясності.</p></header>
-            <a href="#diary" class="btn btn--white">Створити щоденник</a>
+            <button id="footer-register-owner-button" type="button" class="btn btn--white">Зареєструватися</button>
           </div>
         </div>
       </section>
