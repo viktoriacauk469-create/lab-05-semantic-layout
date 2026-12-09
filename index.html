@@ -76,7 +76,7 @@
           </ul>
         </nav>
         <div class="ml-auto flex shrink-0 items-center gap-4">
-          <a href="#" class="inline-flex min-h-11 items-center font-semibold no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active">Увійти</a>
+          <a href="pets.html?mode=login" class="inline-flex min-h-11 items-center font-semibold no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active">Увійти</a>
           <button id="register-owner-button" type="button" class="btn btn--primary">Зареєструватися</button>
         </div>
       </div>
@@ -169,9 +169,9 @@
       </div>
     </section>
 
-      <!-- Доступ до щоденника відкривається після реєстрації власника та створення профілю улюбленця. -->
+      <!-- Демо Марса доступне без входу; власні щоденники з’являються після створення профілю. -->
       <section class="py-12 lg:py-16 bg-tint" id="diary" aria-label="Щоденник улюбленця">
-        <div id="owner-required-state" class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
+        <div id="owner-required-state" class="hidden mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8" hidden>
           <div class="card grid gap-4">
             <h2 id="owner-required-heading" class="font-sans text-heading2 font-bold">Спершу створіть профіль власника</h2>
             <p class="text-muted">Після реєстрації ви зможете додати профілі улюбленців і вести їхні щоденники.</p>
@@ -185,7 +185,7 @@
             <div><button id="create-first-pet" type="button" class="btn btn--primary">Додати улюбленця</button></div>
           </div>
         </div>
-        <div id="pet-diary-content" class="hidden mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8 grid items-start gap-6 wide:grid-cols-diary" hidden>
+        <div id="pet-diary-content" class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8 grid items-start gap-6 wide:grid-cols-diary">
           <!-- Бічне меню переходить до профілю, ваги та харчування в межах макета. -->
           <aside class="grid gap-4 rounded-card bg-white p-4 shadow-card" aria-label="Мій простір">
             <nav aria-label="Розділи щоденника">
@@ -207,7 +207,7 @@
               <div>
                 <p class="text-small"><time datetime="2026-10-07T14:15">Середа, 7 жовтня 2026 · 14:15</time></p>
                 <h2 class="font-sans text-heading2 font-bold" id="diary-title">Щоденник Марса</h2>
-                <p id="owner-greeting" class="text-muted text-small">Вітаємо, Олено. Сьогодні все під контролем.</p>
+                <p id="owner-greeting" class="text-muted text-small">Демонстраційний щоденник Марса.</p>
               </div>
               <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <a href="#weight-check" class="btn btn--primary btn--sm"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-plus"></use></svg> Додати вагу</a>
@@ -217,7 +217,7 @@
 
             <!-- Профіль улюбленця показує фото, характеристики та останні показники. -->
             <article class="card flex flex-wrap items-center gap-x-6 gap-y-4 group" id="profile" data-aos="fade-up">
-              <div class="flex w-full flex-wrap items-end justify-between gap-4">
+              <div class="hidden w-full flex-wrap items-end justify-between gap-4">
                 <div class="grid min-w-0 flex-1 gap-1">
                   <label class="text-small font-semibold" for="pet-profile-select">Профіль улюбленця</label>
                   <select id="pet-profile-select" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
@@ -235,7 +235,7 @@
                 <p id="pet-profile-status" class="badge badge--success"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-circle-check"></use></svg><span>У межах норми</span></p>
               </div> 
               <dl>
-                <div><dt id="pet-profile-range-label">Здорова межа Марса</dt><dd id="pet-profile-range">10–13 кг</dd><dd class="mt-1"><button id="edit-pet-profile" type="button" class="inline-flex min-h-11 items-center font-semibold text-primary text-small no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active">Редагувати профіль</button></dd></div>
+                <div><dt id="pet-profile-range-label">Здорова межа Марса</dt><dd id="pet-profile-range">10–13 кг</dd><dd class="mt-1"><button id="edit-pet-profile" type="button" class="hidden inline-flex min-h-11 items-center font-semibold text-primary text-small no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active">Редагувати профіль</button></dd></div>
                 <div><dt>Останнє зважування</dt><dd id="diary-latest-weight">12 кг</dd><dd id="diary-latest-weighing-date" class="mt-1 text-muted text-small">Сьогодні</dd></div>
               </dl>
             </article>
@@ -332,7 +332,7 @@
         </div>
       </dialog>
 
-      <section class="hidden py-12 lg:py-16" id="weight-check" aria-labelledby="weight-check-title" hidden>
+      <section class="py-12 lg:py-16" id="weight-check" aria-labelledby="weight-check-title">
         <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
           <header class="mb-8 grid max-w-section gap-2">
             <p class="text-caption font-semibold text-primary">Інструмент для щоденника</p>
@@ -351,7 +351,7 @@
               </div>
               <div class="grid gap-1">
                 <label class="text-small font-semibold" for="prev-weight">Попередня вага, <span id="prev-weight-unit">кг</span></label>
-                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="prev-weight" name="prev-weight" min="1" max="60" step="0.1" required value="11.2" inputmode="decimal" aria-describedby="prev-source-note error-prev-weight" aria-invalid="false">
+                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="prev-weight" name="prev-weight" min="0.001" max="60" step="0.001" required value="11.2" inputmode="decimal" aria-describedby="prev-source-note error-prev-weight" aria-invalid="false">
                 <p id="prev-source-note" class="text-small text-muted" aria-live="polite"></p>
                 <div class="flex flex-wrap gap-2">
                   <button class="inline-flex min-h-11 items-center rounded-lg px-2 text-small font-semibold text-primary underline underline-offset-2 transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" type="button" id="prev-unlock-btn">Змінити вручну</button>
@@ -362,7 +362,7 @@
 
               <div class="grid content-start gap-1">
                 <label class="text-small font-semibold" for="curr-weight">Поточна вага, <span id="curr-weight-unit">кг</span></label>
-                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="curr-weight" name="curr-weight" min="1" max="60" step="0.1" required value="11.5" inputmode="decimal" aria-describedby="error-curr-weight" aria-invalid="false">
+                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="curr-weight" name="curr-weight" min="0.001" max="60" step="0.001" required value="11.5" inputmode="decimal" aria-describedby="error-curr-weight" aria-invalid="false">
                 <p id="error-curr-weight" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
               </div>
 
@@ -380,11 +380,11 @@
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div class="grid gap-1">
                     <label class="text-small font-medium" for="range-min">Мінімум</label>
-                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="range-min" name="range-min" min="1" max="60" step="0.1" required value="10" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
+                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="range-min" name="range-min" min="0.001" max="60" step="0.001" required value="10" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
                   </div>
                   <div class="grid gap-1">
                     <label class="text-small font-medium" for="range-max">Максимум</label>
-                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="range-max" name="range-max" min="1" max="60" step="0.1" required value="13" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
+                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="range-max" name="range-max" min="0.001" max="60" step="0.001" required value="13" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
                   </div>
                 </div>
                 <p id="error-range" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>

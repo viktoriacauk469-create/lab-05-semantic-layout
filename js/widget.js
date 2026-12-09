@@ -174,6 +174,7 @@
   elements["weighing-date"].value = initialDate;
   let previousWeightManual = false;
   let warnedInvalidPreviousWeight = false;
+  let hasValidComparison = false;
   let sampleNote = null;
 
   if (chartFeatureAvailable) {
@@ -227,9 +228,9 @@
     }
 
     for (const id of weightFieldIds) {
-      fields[id].min = isGrams ? "1000" : "1";
+      fields[id].min = isGrams ? "1" : "0.001";
       fields[id].max = isGrams ? "60000" : "60";
-      fields[id].step = isGrams ? "100" : "0.1";
+      fields[id].step = isGrams ? "1" : "0.001";
       fields[id].inputMode = isGrams ? "numeric" : "decimal";
     }
   }
@@ -279,19 +280,16 @@
     const value = Number(raw);
     const hasNumber = raw !== "" && Number.isFinite(value);
     const valueKg = unit === "g" ? value / 1000 : value;
-    const scaled = hasNumber ? Number(valueKg * 10) : Number.NaN;
-    const roundedTenths = Number.isFinite(scaled) ? Math.round(scaled) : Number.NaN;
-    const tenths = Number.isFinite(roundedTenths) ? Number(roundedTenths) : null;
-    const roundedKg = tenths === null ? null : Number(tenths / 10);
+    const grams = hasNumber ? Math.round(valueKg * 1000) : null;
+    const roundedKg = grams === null ? null : grams / 1000;
 
     return {
       raw,
       value: valueKg,
-      tenths,
+      grams,
       roundedKg,
-      hasExtraDecimals:
-        hasNumber &&
-        (unit === "g" ? value % 100 !== 0 : decimalPlaces(raw) > 1),
+      hasInvalidPrecision: hasNumber && unit === "g" && !Number.isInteger(value),
+      hasExtraDecimals: hasNumber && unit === "kg" && decimalPlaces(raw) > 3,
     };
   }
 
@@ -334,14 +332,16 @@
     }
     if (
       !Number.isFinite(weight.value) ||
-      weight.value < 1 ||
+      weight.value < 0.001 ||
       weight.value > 60 ||
-      !Number.isFinite(weight.tenths) ||
+      !Number.isFinite(weight.grams) ||
+      weight.grams < 1 ||
+      weight.hasInvalidPrecision ||
       !Number.isFinite(weight.roundedKg)
     ) {
       return unit === "g"
-        ? "Вага має бути від 1000 до 60000 г."
-        : "Вага має бути від 1 до 60 кг.";
+        ? "Вага має бути цілим числом від 1 до 60000 г."
+        : "Вага має бути від 0,001 до 60 кг.";
     }
     return "";
   }
@@ -371,7 +371,7 @@
     const validWeight = !fieldMessage && Number.isFinite(weight.roundedKg);
 
     if (validWeight && weight.hasExtraDecimals && shouldShow) {
-      note.textContent = `Рахується як ${formatNumber(weight.roundedKg, 1, false)} кг`;
+      note.textContent = `Рахується як ${formatNumber(weight.roundedKg, 3, false)} кг`;
       note.classList.remove("hidden");
       return;
     }
@@ -408,7 +408,7 @@
     const latestWeight = Number(latestEntry.weightKg);
     if (
       !Number.isFinite(latestWeight) ||
-      latestWeight < 1 ||
+      latestWeight < 0.001 ||
       latestWeight > 60
     ) {
       if (!warnedInvalidPreviousWeight) {
@@ -431,18 +431,20 @@
 
     warnedInvalidPreviousWeight = false;
     if (!previousWeightManual) {
-      const roundedWeight = Math.round(latestWeight * 10) / 10;
+      const roundedWeight = Math.round(latestWeight * 1000) / 1000;
       const displayedWeight =
         unit === "g" ? Math.round(roundedWeight * 1000) : roundedWeight;
+      const kgDecimals = String(roundedWeight).split(".")[1]?.length || 0;
+      const decimals = unit === "g" ? 0 : kgDecimals;
       const inputWeight = formatNumber(
         displayedWeight,
-        unit === "g" ? 0 : 1,
+        decimals,
         false,
       );
       field.value = inputWeight === null ? "" : inputWeight.replace(",", ".");
       setReadOnly(true);
       const displayedUnit = unit === "g" ? "г" : "кг";
-      sourceNote.textContent = `Береться з останнього запису журналу (День ${formatChartNumber(latestEntry.day)}: ${formatNumber(displayedWeight, unit === "g" ? 0 : 1, false)} ${displayedUnit})`;
+      sourceNote.textContent = `Береться з останнього запису журналу (День ${formatChartNumber(latestEntry.day)}: ${formatNumber(displayedWeight, decimals, false)} ${displayedUnit})`;
       unlockButton.classList.remove("hidden");
       lockButton.classList.add("hidden");
       return;
@@ -474,7 +476,7 @@
     const orderError =
       !minError &&
       !maxError &&
-      inputs.min.tenths >= inputs.max.tenths
+      inputs.min.grams >= inputs.max.grams
         ? "Мінімум має бути меншим за максимум."
         : "";
     const rangeError = minError || maxError || orderError;
@@ -554,10 +556,10 @@
       minKg: inputs.min.roundedKg,
       maxKg: inputs.max.roundedKg,
       thresholdPct: inputs.sensitivity,
-      prevT: inputs.prev.tenths,
-      currT: inputs.curr.tenths,
-      minT: inputs.min.tenths,
-      maxT: inputs.max.tenths,
+      prevGrams: inputs.prev.grams,
+      currGrams: inputs.curr.grams,
+      minGrams: inputs.min.grams,
+      maxGrams: inputs.max.grams,
     };
   }
 
@@ -566,14 +568,14 @@
   }
 
   function calculate(values) {
-    const changeT = Number(values.currT) - Number(values.prevT);
-    const changeKg = changeT / 10;
-    const changePct = (changeT * 100) / Number(values.prevT);
+    const changeGrams = Number(values.currGrams) - Number(values.prevGrams);
+    const changeKg = changeGrams / 1000;
+    const changePct = (changeGrams * 100) / Number(values.prevGrams);
     const perWeekKg = (changeKg / Number(values.days)) * 7;
     const status =
-      values.currT < values.minT
+      values.currGrams < values.minGrams
         ? "below"
-        : values.currT > values.maxT
+        : values.currGrams > values.maxGrams
           ? "above"
           : "within";
     const alert = Math.abs(changePct) >= Number(values.thresholdPct);
@@ -703,7 +705,11 @@
     if (Number.isInteger(numeric)) {
       return String(numeric);
     }
-    const formatted = Math.abs(numeric).toFixed(1).replace(".", ",");
+    const formatted = Math.abs(numeric)
+      .toFixed(3)
+      .replace(/0+$/, "")
+      .replace(/\.$/, "")
+      .replace(".", ",");
     return numeric < 0 ? `−${formatted}` : formatted;
   }
 
@@ -1097,14 +1103,14 @@
       });
     }
 
-    if (log.length > 20) {
-      log.splice(0, log.length - 20);
-    }
-
     if (sampleNote) {
       sampleNote.classList.add("hidden");
     }
     useDemoSampleLog = false;
+    if (activeProfileId !== "demo-mars") {
+      resetLog = log.map((entry) => ({ ...entry }));
+      resetUsesDemoSampleLog = false;
+    }
     dispatchWeightLogChanged();
     elements["weighing-date"].value = addDaysToDate(
       values.weighingDate,
@@ -1130,7 +1136,7 @@
 
     const values = getValidatedValues();
     if (!values) {
-      if (log.length === 0) {
+      if (!hasValidComparison) {
         elements.result.classList.add("hidden");
       } else {
         elements.result.classList.remove("hidden");
@@ -1148,9 +1154,17 @@
       return null;
     }
 
-    const change = formatNumber(result.changeKg, 1);
+    const changeDecimals =
+      Math.abs(result.changeKg * 10 - Math.round(result.changeKg * 10)) < 1e-9
+        ? 1
+        : 3;
+    const rateDecimals =
+      Math.abs(result.perWeekKg * 100 - Math.round(result.perWeekKg * 100)) < 1e-9
+        ? 2
+        : 3;
+    const change = formatNumber(result.changeKg, changeDecimals);
     const percent = formatNumber(result.changePct, 1);
-    const rate = formatNumber(result.perWeekKg, 2);
+    const rate = formatNumber(result.perWeekKg, rateDecimals);
     if (change === null || percent === null || rate === null) {
       elements.result.classList.add("hidden");
       setAddLogDisabled(true);
@@ -1163,6 +1177,7 @@
     elements["result-rate"].textContent = `${rate} кг/тиждень`;
     renderStatus(result.status);
     renderAlert(result.alert);
+    hasValidComparison = true;
     elements.result.classList.remove("hidden");
     setAddLogDisabled(false);
     renderChart(values);
@@ -1197,7 +1212,7 @@
     if (
       weightError(inputs.min) ||
       weightError(inputs.max) ||
-      inputs.min.tenths >= inputs.max.tenths
+      inputs.min.grams >= inputs.max.grams
     ) {
       return;
     }
@@ -1354,6 +1369,7 @@
     log.splice(0, log.length, ...selectedLog.map((entry) => ({ ...entry })));
     resetLog = log.map((entry) => ({ ...entry }));
     resetUsesDemoSampleLog = useDemoSampleLog;
+    hasValidComparison = false;
     initialHealthyMinKg = Number.isFinite(profile.healthyMinKg)
       ? profile.healthyMinKg
       : null;
@@ -1436,6 +1452,10 @@
       flushScheduledRender();
       log.length = 0;
       useDemoSampleLog = false;
+      if (activeProfileId !== "demo-mars") {
+        resetLog = [];
+        resetUsesDemoSampleLog = false;
+      }
       elements["weighing-date"].value = localDateString(new Date());
       previousWeightManual = false;
       elements["prev-weight"].value = "";
