@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth motion-reduce:scroll-auto">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій простір — Пухнастий друг</title>
+    <meta name="description" content="Увійдіть до свого простору або створіть профіль власника та щоденники улюбленців.">
+    <link rel="stylesheet" href="css/output.css">
+  </head>
+  <body class="m-0 bg-background text-text font-sans text-base leading-6">
+    <a href="#main" class="absolute -top-skip left-4 z-20 rounded-lg bg-primary px-4 py-2 text-white focus:top-2 focus-visible:ring-4 focus-visible:ring-primary-soft">Перейти до змісту</a>
+    <header class="sticky top-0 z-10 border-b border-border bg-white">
+      <div class="mx-auto flex min-h-16 w-full max-w-container items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
+        <a href="index.html" class="inline-flex min-h-11 items-center gap-2 text-lead font-semibold text-text no-underline">
+          <img class="h-11 w-11 object-contain" src="assets/images/logo.png" alt="" width="44" height="44">
+          <span>Пухнастий друг</span>
+        </a>
+        <a href="index.html" class="inline-flex min-h-11 items-center font-semibold text-primary no-underline hover:underline">На головну</a>
+      </div>
+    </header>
+
+    <main id="main" class="mx-auto grid min-h-[70vh] w-full max-w-container content-start gap-8 px-4 py-12 sm:px-6 lg:px-8">
+      <section id="auth-view" class="mx-auto w-full max-w-xl">
+        <div class="card grid gap-5">
+          <div class="grid gap-2">
+            <p class="text-caption font-semibold text-primary">Особистий простір</p>
+            <h1 id="auth-title" class="font-sans text-heading2 font-bold">Увійти</h1>
+            <p id="auth-description" class="text-muted">Введіть пошту, яку вказували під час реєстрації.</p>
+          </div>
+          <form id="owner-form" class="grid gap-4">
+            <div id="owner-name-field" class="hidden grid gap-1" hidden>
+              <label for="owner-name" class="text-small font-semibold">Ваше ім’я</label>
+              <input id="owner-name" name="owner-name" type="text" maxlength="80" autocomplete="name" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+            </div>
+            <div class="grid gap-1">
+              <label for="owner-email" class="text-small font-semibold">Електронна пошта</label>
+              <input id="owner-email" name="owner-email" type="email" maxlength="254" autocomplete="email" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+            </div>
+            <p class="rounded-xl bg-secondary-soft p-4 text-small text-secondary-strong">Це навчальний прототип: вхід лише за поштою, дані зберігаються в цьому браузері. Це не захищений обліковий запис.</p>
+            <p id="owner-form-status" class="text-small text-primary" role="status" aria-live="polite"></p>
+            <button id="owner-submit" type="submit" class="btn btn--primary">Увійти</button>
+          </form>
+          <button id="auth-mode-toggle" type="button" class="min-h-11 justify-self-start font-semibold text-primary underline underline-offset-2">Створити профіль власника</button>
+        </div>
+      </section>
+
+      <section id="owner-dashboard" class="hidden grid gap-8" hidden>
+        <header class="flex flex-wrap items-end justify-between gap-4">
+          <div class="grid gap-1">
+            <p class="text-caption font-semibold text-primary">Особистий простір</p>
+            <h1 id="owner-heading" class="font-sans text-heading1 font-bold"></h1>
+            <p class="text-muted">Оберіть улюбленця або додайте нового, щоб вести його щоденник.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button id="add-pet-button" type="button" class="btn btn--primary">Додати улюбленця</button>
+            <button id="logout-button" type="button" class="btn btn--outline">Вийти</button>
+          </div>
+        </header>
+
+        <form id="create-pet-form" class="hidden card grid gap-4" hidden>
+          <h2 class="font-sans text-heading3 font-semibold">Новий профіль улюбленця</h2>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="grid gap-1">
+              <label for="pet-name" class="text-small font-semibold">Ім’я</label>
+              <input id="pet-name" name="pet-name" type="text" maxlength="80" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+            </div>
+            <div class="grid gap-1">
+              <label for="pet-species" class="text-small font-semibold">Вид</label>
+              <select id="pet-species" name="pet-species" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+                <option value="">Оберіть вид</option>
+                <option value="Собака">Собака</option>
+                <option value="Кіт">Кіт</option>
+                <option value="Інша тварина">Інша тварина</option>
+              </select>
+            </div>
+            <div id="other-species-field" class="hidden grid gap-1" hidden>
+              <label for="other-species" class="text-small font-semibold">Яка саме тварина?</label>
+              <input id="other-species" name="other-species" type="text" maxlength="80" placeholder="Наприклад, папуга або кролик" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+            </div>
+            <div class="grid gap-1">
+              <label for="pet-breed" class="text-small font-semibold">Порода <span class="font-normal text-muted">(необов’язково)</span></label>
+              <input id="pet-breed" name="pet-breed" type="text" maxlength="80" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+            </div>
+            <div class="grid gap-1">
+              <label for="pet-birthdate" class="text-small font-semibold">Дата народження <span class="font-normal text-muted">(необов’язково)</span></label>
+              <input id="pet-birthdate" name="pet-birthdate" type="date" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+            </div>
+          </div>
+          <p id="create-pet-status" class="text-small text-primary" role="status" aria-live="polite"></p>
+          <div class="flex flex-wrap gap-3">
+            <button type="submit" class="btn btn--primary">Створити профіль</button>
+            <button id="cancel-create-pet" type="button" class="btn btn--outline">Скасувати</button>
+          </div>
+        </form>
+
+        <section aria-labelledby="pets-heading" class="grid gap-4">
+          <h2 id="pets-heading" class="font-sans text-heading2 font-bold">Мої улюбленці</h2>
+          <p id="empty-pets-state" class="card text-muted" hidden>Профілів ще немає. Додайте першого улюбленця, щоб почати його щоденник.</p>
+          <div id="pets-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </section>
+      </section>
+    </main>
+    <footer class="border-t border-border bg-white py-6">
+      <p class="mx-auto w-full max-w-container px-4 text-small text-muted sm:px-6 lg:px-8">Демо-дані зберігаються лише в цьому браузері.</p>
+    </footer>
+    <script src="js/pets.js" defer></script>
+  </body>
+</html>

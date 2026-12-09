@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="uk" class="scroll-smooth scroll-pt-24 motion-reduce:scroll-auto">
   <head>
-    <script src="https://cdn.tailwindcss.com"></script>  
     <!-- Налаштування мови, адаптивного відображення, назви та опису сторінки. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,8 +8,47 @@
     <meta name="description" content="Щоденник ваги та харчування домашнього улюбленця: графік динаміки ваги, раціон і щоденні нотатки в одному місці.">
     <link rel="icon" type="image/png" href="assets/images/logo.png">
     <link rel="stylesheet" href="css/output.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
     <link rel="preload" as="image" href="assets/images/hero-loop.webp" type="image/webp" fetchpriority="high">
+    <style>
+      @media (min-width: 1024px) {
+        .login-nav-spacer {
+          padding-left: 1rem;
+        }
+      }
+
+      [data-aos="fade-up"] {
+        opacity: 0;
+        transform: translate3d(0, 100px, 0);
+        transition:
+          opacity 700ms cubic-bezier(0.215, 0.61, 0.355, 1),
+          transform 700ms cubic-bezier(0.215, 0.61, 0.355, 1);
+      }
+
+      [data-aos="fade-up"].aos-animate {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      [data-aos="fade-up"][data-aos-delay="100"] {
+        transition-delay: 100ms;
+      }
+
+      [data-aos="fade-up"][data-aos-delay="200"] {
+        transition-delay: 200ms;
+      }
+
+      [data-aos="fade-up"][data-aos-delay="300"] {
+        transition-delay: 300ms;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        [data-aos="fade-up"] {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body class="m-0 bg-background text-text font-sans text-base leading-6">
     <!-- Посилання дає змогу клавіатурою одразу перейти до основного вмісту. -->
@@ -71,11 +109,11 @@
             <li class="shrink-0"><a href="#weight-check" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Розрахунок ваги</a></li>
             <li class="shrink-0"><a href="gallery.html" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Галерея</a></li>
             <li class="shrink-0"><a href="reviews.html" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Відгуки</a></li>
-            <li class="shrink-0"><a href="#contacts" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Контакти</a></li>
             <li class="shrink-0"><a href="#faq" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Питання</a></li>
+            <li class="shrink-0"><a href="#contacts" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Контакти</a></li>
           </ul>
         </nav>
-        <div class="ml-auto flex shrink-0 items-center gap-4">
+        <div class="ml-auto flex shrink-0 items-center gap-4 login-nav-spacer">
           <a href="pets.html?mode=login" class="inline-flex min-h-11 items-center font-semibold no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active">Увійти</a>
           <button id="register-owner-button" type="button" class="btn btn--primary">Зареєструватися</button>
         </div>
@@ -251,7 +289,7 @@
                 </header>
                 <ul id="ration-list" class="grid gap-1 font-medium"><li data-food="Корм «Мурчик»" data-grams="100">100 г Корм «Мурчик»</li><li data-food="смаколики" data-grams="40">40 г смаколики</li></ul>
                 <button type="button" class="btn btn--primary btn--block" data-ration-action="replace"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-plus"></use></svg> Встановити новий раціон</button>
-                <form id="ration-form" class="grid gap-4" hidden>
+                <form id="ration-form" class="hidden gap-4" hidden>
                   <div class="grid gap-1"><label class="text-small font-semibold" for="ration-food">Назва корму або продукту</label><input id="ration-food" name="food" type="text" maxlength="80" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
                   <div class="grid gap-1"><label class="text-small font-semibold" for="ration-grams">Кількість, г</label><input id="ration-grams" name="grams" type="number" min="1" max="10000" step="1" required inputmode="numeric" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
                   <div class="flex flex-wrap gap-3"><button id="ration-submit" type="submit" class="btn btn--primary btn--sm">Додати до раціону</button><button id="ration-cancel" type="button" class="btn btn--outline btn--sm">Скасувати</button></div>
@@ -594,47 +632,33 @@
         <p class="text-muted text-small tablet:col-span-full">© 2026 Пухнастий друг · <a href="mailto:hello@pukhnastyi.ua" class="text-primary underline underline-offset-2">hello@pukhnastyi.ua</a> · Щоденник не замінює консультацію ветеринара.</p>
       </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
     <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('[data-embed-src]').forEach(function (button) {
-          button.addEventListener('click', function () {
-            const target = document.getElementById(button.dataset.embedTarget);
-            if (!target) return;
+      document.querySelectorAll('[data-embed-src]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          const target = document.getElementById(button.dataset.embedTarget);
+          if (!target) return;
 
-            const iframe = document.createElement('iframe');
-            iframe.className = 'block h-full w-full border-0';
-            iframe.src = button.dataset.embedSrc;
-            iframe.loading = 'eager';
-            iframe.allowFullscreen = true;
-            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+          const iframe = document.createElement('iframe');
+          iframe.className = 'block h-full w-full border-0';
+          iframe.src = button.dataset.embedSrc;
+          iframe.loading = 'eager';
+          iframe.allowFullscreen = true;
+          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 
-            if (button.dataset.embedTarget === 'videoEmbed') {
-              iframe.title = 'Відео про важливість регулярного зважування улюбленців';
-              iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-            } else {
-              iframe.title = 'Карта місця, куди можна прийти з улюбленцем';
-            }
+          if (button.dataset.embedTarget === 'videoEmbed') {
+            iframe.title = 'Відео про важливість регулярного зважування улюбленців';
+            iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          } else {
+            iframe.title = 'Карта місця, куди можна прийти з улюбленцем';
+          }
 
-            target.replaceChildren(iframe);
-            target.classList.remove('hidden');
-            button.remove();
-          });
+          target.replaceChildren(iframe);
+          target.classList.remove('hidden');
+          button.remove();
         });
-
-        if (typeof AOS !== 'undefined') {
-          AOS.init({
-            duration: 700,
-            easing: 'ease-out-cubic',
-            once: true,
-            offset: 80,
-            disable: function () {
-              return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            }
-          });
-        }
       });
     </script>
+    <script src="js/scroll-reveal.js" defer></script>
     <script src="js/validation.js" defer></script>
     <script src="js/widget.js" defer></script>
     <script src="js/diary.js" defer></script>

@@ -758,11 +758,7 @@
     if (values) {
       points =
         log.length > 0
-          ? log.map((entry) => ({
-              day: Number(entry.day),
-              weightKg: Number(entry.weightKg),
-              date: entry.date,
-            }))
+          ? log
           : [
               {
                 day: 0,
@@ -778,56 +774,52 @@
       minKg = Number(values.minKg);
       maxKg = Number(values.maxKg);
     } else if (log.length > 0) {
-      points = log.map((entry) => ({
-        day: Number(entry.day),
-        weightKg: Number(entry.weightKg),
-        date: entry.date,
-      }));
+      points = log;
       minKg = readWeight(elements["range-min"]).roundedKg;
       maxKg = readWeight(elements["range-max"]).roundedKg;
     } else {
       renderChartPlaceholder();
       return;
     }
-    const hasValidData =
-      points.length > 0 &&
-      points.every(
-        (point) =>
-          Number.isFinite(point.day) &&
-          Number.isFinite(point.weightKg) &&
-          dateEpochDay(point.date) !== null,
-      ) &&
-      Number.isFinite(minKg) &&
-      Number.isFinite(maxKg);
-
-    if (!hasValidData) {
+    if (
+      points.length === 0 ||
+      !Number.isFinite(minKg) ||
+      !Number.isFinite(maxKg)
+    ) {
       renderChartPlaceholder();
       return;
     }
 
-    const dataMinDay = Math.min(...points.map((point) => point.day));
-    const dataMaxDay = Math.max(...points.map((point) => point.day));
+    let dataMinDay = Infinity;
+    let dataMaxDay = -Infinity;
+    let dataMinKg = Math.min(minKg, maxKg);
+    let dataMaxKg = Math.max(minKg, maxKg);
+    for (const point of points) {
+      if (
+        !Number.isFinite(point.day) ||
+        !Number.isFinite(point.weightKg) ||
+        dateEpochDay(point.date) === null
+      ) {
+        renderChartPlaceholder();
+        return;
+      }
+      dataMinDay = Math.min(dataMinDay, point.day);
+      dataMaxDay = Math.max(dataMaxDay, point.day);
+      dataMinKg = Math.min(dataMinKg, point.weightKg);
+      dataMaxKg = Math.max(dataMaxKg, point.weightKg);
+    }
+
     const daySpan = dataMaxDay - dataMinDay;
     const dayPadding = daySpan === 0 ? 1 : Math.max(daySpan * 0.05, 0.5);
     const xMin = dataMinDay - dayPadding;
     const xMax = dataMaxDay + dayPadding;
 
-    const dataMinKg = Math.min(
-      minKg,
-      maxKg,
-      ...points.map((point) => point.weightKg),
-    );
-    const dataMaxKg = Math.max(
-      minKg,
-      maxKg,
-      ...points.map((point) => point.weightKg),
-    );
     const weightSpan = dataMaxKg - dataMinKg;
     const weightPadding =
       weightSpan === 0
         ? Math.max(Math.abs(dataMinKg) * 0.05, 0.1)
         : weightSpan * 0.05;
-    const yMin = dataMinKg - weightPadding;
+    const yMin = Math.max(0, dataMinKg - weightPadding);
     const yMax = dataMaxKg + weightPadding;
 
     const plot = { left: 64, right: 550, top: 24, bottom: 258 };
@@ -962,30 +954,33 @@
     }
     svg.append(yAxis);
 
-    const coordinates = points.map((point) => ({
-      x: scaleX(point.day),
-      y: scaleY(point.weightKg),
-    }));
-    if (
-      coordinates.some(
-        (coordinate) =>
-          !Number.isFinite(coordinate.x) || !Number.isFinite(coordinate.y),
-      )
-    ) {
-      renderChartPlaceholder();
-      return;
+    const coordinates = [];
+    for (const point of points) {
+      const coordinate = {
+        x: scaleX(point.day),
+        y: scaleY(point.weightKg),
+      };
+      if (
+        !Number.isFinite(coordinate.x) ||
+        !Number.isFinite(coordinate.y)
+      ) {
+        renderChartPlaceholder();
+        return;
+      }
+      coordinates.push(coordinate);
     }
 
     const polyline = createSvgElement(
       "polyline",
       "fill-none stroke-secondary-strong stroke-3",
     );
-    const polylinePoints = coordinates
-      .map(
-        (coordinate) =>
-          `${Number(coordinate.x.toFixed(2))},${Number(coordinate.y.toFixed(2))}`,
-      )
-      .join(" ");
+    let polylinePoints = "";
+    coordinates.forEach((coordinate, index) => {
+      if (index > 0) {
+        polylinePoints += " ";
+      }
+      polylinePoints += `${Number(coordinate.x.toFixed(2))},${Number(coordinate.y.toFixed(2))}`;
+    });
     polyline.setAttribute("points", polylinePoints);
     polyline.setAttribute("stroke-linecap", "round");
     svg.append(polyline);
