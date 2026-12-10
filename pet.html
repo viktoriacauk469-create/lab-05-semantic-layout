@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Щоденник улюбленця — Пухнастий друг</title>
     <meta name="description" content="Особистий щоденник ваги, самопочуття, харчування та фото улюбленця.">
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/output.css">
   </head>
   <body class="m-0 bg-background text-text font-sans text-base leading-6">
@@ -25,7 +26,7 @@
         <path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
       </symbol>
     </svg>
-    <header class="sticky top-0 z-10 border-b border-border bg-white">
+    <header class="sticky top-0 z-10 border-b border-border bg-surface">
       <div class="mx-auto flex min-h-16 w-full max-w-container items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
         <a href="pets.html" class="inline-flex min-h-11 items-center gap-2 text-lead font-semibold text-text no-underline">
           <img class="h-11 w-11 object-contain" src="assets/images/logo.png" alt="" width="44" height="44">
@@ -65,14 +66,14 @@
             <form id="weight-form" class="card grid grid-cols-1 gap-4 md:grid-cols-2" novalidate aria-labelledby="weight-check-title">
               <div class="grid gap-1 md:col-span-2">
                 <label class="text-small font-semibold" for="weight-unit">Одиниця вимірювання</label>
-                <select class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" id="weight-unit" name="weight-unit">
+                <select class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" id="weight-unit" name="weight-unit">
                   <option value="kg">Кілограми (кг)</option>
                   <option value="g">Грами (г)</option>
                 </select>
               </div>
               <div class="grid gap-1">
                 <label class="text-small font-semibold" for="prev-weight">Попередня вага, <span id="prev-weight-unit">кг</span></label>
-                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="prev-weight" name="prev-weight" min="0.001" max="60" step="0.001" required value="11.2" inputmode="decimal" aria-describedby="prev-source-note error-prev-weight" aria-invalid="false">
+                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" type="number" id="prev-weight" name="prev-weight" min="0.001" max="60" step="0.001" required value="11.2" inputmode="decimal" aria-describedby="prev-source-note error-prev-weight" aria-invalid="false">
                 <p id="prev-source-note" class="text-small text-muted" aria-live="polite"></p>
                 <div class="flex flex-wrap gap-2">
                   <button class="inline-flex min-h-11 items-center rounded-lg px-2 text-small font-semibold text-primary underline underline-offset-2 transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" type="button" id="prev-unlock-btn">Змінити вручну</button>
@@ -83,7 +84,7 @@
 
               <div class="grid content-start gap-1">
                 <label class="text-small font-semibold" for="curr-weight">Поточна вага, <span id="curr-weight-unit">кг</span></label>
-                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="curr-weight" name="curr-weight" min="0.001" max="60" step="0.001" required value="11.5" inputmode="decimal" aria-describedby="error-curr-weight" aria-invalid="false">
+                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" type="number" id="curr-weight" name="curr-weight" min="0.001" max="60" step="0.001" required value="11.5" inputmode="decimal" aria-describedby="error-curr-weight" aria-invalid="false">
                 <p id="error-curr-weight" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
               </div>
 
@@ -92,7 +93,7 @@
                   <span>Дата зважування</span>
                   <span><output id="days-output" for="weighing-date">14</output> днів від попереднього</span>
                 </label>
-                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="date" id="weighing-date" name="weighing-date" required aria-describedby="days-output error-days" aria-invalid="false">
+                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" type="date" id="weighing-date" name="weighing-date" required aria-describedby="days-output error-days" aria-invalid="false">
                 <p id="error-days" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
               </div>
 
@@ -101,11 +102,11 @@
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div class="grid gap-1">
                     <label class="text-small font-medium" for="range-min">Мінімум</label>
-                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="range-min" name="range-min" min="0.001" max="60" step="0.001" required value="10" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
+                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" type="number" id="range-min" name="range-min" min="0.001" max="60" step="0.001" required value="10" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
                   </div>
                   <div class="grid gap-1">
                     <label class="text-small font-medium" for="range-max">Максимум</label>
-                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="range-max" name="range-max" min="0.001" max="60" step="0.001" required value="13" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
+                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" type="number" id="range-max" name="range-max" min="0.001" max="60" step="0.001" required value="13" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
                   </div>
                 </div>
                 <p id="error-range" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
@@ -113,7 +114,7 @@
 
               <div class="grid gap-1">
                 <label class="text-small font-semibold" for="sensitivity">Чутливість сповіщення</label>
-                <select class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" id="sensitivity" name="sensitivity" aria-describedby="error-sensitivity" aria-invalid="false">
+                <select class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" id="sensitivity" name="sensitivity" aria-describedby="error-sensitivity" aria-invalid="false">
                   <option value="2">Чутлива (2%)</option>
                   <option value="3" selected>Стандартна (3%)</option>
                   <option value="5">М'яка (5%)</option>
@@ -202,7 +203,7 @@
         <form id="note-form" class="card grid gap-4">
           <div class="grid gap-1">
             <label for="note-text" class="text-small font-semibold">Нотатка про самопочуття, активність чи спостереження</label>
-            <textarea id="note-text" name="note" rows="4" maxlength="2000" required class="min-h-11 w-full resize-y rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></textarea>
+            <textarea id="note-text" name="note" rows="4" maxlength="2000" required class="min-h-11 w-full resize-y rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text"></textarea>
           </div>
           <div class="flex flex-wrap items-center gap-4">
             <button type="submit" class="btn btn--primary">Зберегти нотатку</button>
@@ -231,11 +232,11 @@
           <form id="food-form" class="hidden gap-4" hidden>
             <div class="grid gap-1">
               <label for="food-name" class="text-small font-semibold">Назва корму або продукту</label>
-              <input id="food-name" name="food" type="text" maxlength="80" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <input id="food-name" name="food" type="text" maxlength="80" required class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
             </div>
             <div class="grid gap-1">
               <label for="food-grams" class="text-small font-semibold">Кількість, г</label>
-              <input id="food-grams" name="grams" type="number" min="1" max="10000" step="1" required inputmode="numeric" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <input id="food-grams" name="grams" type="number" min="1" max="10000" step="1" required inputmode="numeric" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
             </div>
             <div class="flex flex-wrap items-center gap-3">
               <button id="food-submit" type="submit" class="btn btn--primary">Додати до раціону</button>
@@ -258,7 +259,7 @@
         <form id="photo-form" class="card grid gap-4">
           <div class="grid gap-1">
             <label for="photo-file" class="text-small font-semibold">Додати фото улюбленця</label>
-            <input id="photo-file" name="photo" type="file" accept="image/png,image/jpeg,image/webp" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-small text-text">
+            <input id="photo-file" name="photo" type="file" accept="image/png,image/jpeg,image/webp" required class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-small text-text">
             <p class="text-small text-muted">PNG, JPEG або WebP, до 500 КБ на фото; максимум 6 фото. Зображення зберігаються в цьому браузері.</p>
           </div>
           <div class="flex flex-wrap items-center gap-4">
@@ -270,7 +271,7 @@
         <div id="photo-gallery" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
       </section>
     </main>
-    <footer class="border-t border-border bg-white py-6">
+    <footer class="border-t border-border bg-surface py-6">
       <p class="mx-auto w-full max-w-container px-4 text-small text-muted sm:px-6 lg:px-8">Записи та фото зберігаються лише в цьому браузері.</p>
     </footer>
     <script src="js/widget.js" defer></script>

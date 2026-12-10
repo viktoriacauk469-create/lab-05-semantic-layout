@@ -7,6 +7,7 @@
     <title>Пухнастий друг — щоденник здоров'я улюбленця</title>
     <meta name="description" content="Щоденник ваги та харчування домашнього улюбленця: графік динаміки ваги, раціон і щоденні нотатки в одному місці.">
     <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/output.css">
     <link rel="stylesheet" href="css/site-navigation.css">
     <link rel="preload" as="image" href="assets/images/hero-loop.webp" type="image/webp" fetchpriority="high">
@@ -100,10 +101,10 @@
     </svg>
 
     <!-- Закріплена шапка: логотип, навігація між секціями та кнопки входу/демо. -->
-    <header class="sticky top-0 z-10 border-b border-border bg-white">
+    <header class="sticky top-0 z-10 border-b border-border bg-surface">
       <div class="mx-auto flex min-h-16 w-full max-w-container flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 sm:px-6 lg:px-8">
         <a href="#top" class="main-navigation-brand inline-flex min-h-11 min-w-0 items-center gap-2 text-lead font-semibold text-text no-underline"><img class="h-11 w-11 object-contain" src="assets/images/logo.png" alt="" width="44" height="44"><span>Пухнастий друг</span></a>
-        <button class="main-navigation-toggle ml-auto min-h-11 w-11 items-center justify-center rounded-lg border border-border bg-white text-text" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-navigation">
+        <button class="main-navigation-toggle ml-auto min-h-11 w-11 items-center justify-center rounded-lg border border-border bg-surface text-text" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-navigation">
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
         </button>
         <nav id="main-navigation" class="main-navigation order-3 w-full min-w-0" aria-label="Головна навігація">
@@ -183,9 +184,9 @@
         <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
           <h2 class="font-sans text-heading2 font-bold" id="how-title">Від першого запису до здорової звички.</h2>
           <ol class="mt-8 grid grid-cols-steps gap-8">
-            <li class="grid content-start gap-2" data-aos="fade-up" data-aos-delay="0"><span class="grid h-9 w-9 place-items-center rounded-full border border-border-strong bg-white text-small font-semibold text-primary">01</span><h3 class="font-sans text-heading3 font-semibold text-text">Познайомте нас із другом</h3><p class="text-small text-muted">Додайте ім'я, породу, вік і фото. Визначте здорову межу ваги разом із ветеринаром.</p></li>
-            <li class="grid content-start gap-2" data-aos="fade-up" data-aos-delay="100"><span class="grid h-9 w-9 place-items-center rounded-full border border-border-strong bg-white text-small font-semibold text-primary">02</span><h3 class="font-sans text-heading3 font-semibold text-text">Запишіть перші показники</h3><p class="text-small text-muted">Додайте актуальну вагу й добову норму їжі. Це початок вашої спільної історії.</p></li>
-            <li class="grid content-start gap-2" data-aos="fade-up" data-aos-delay="200"><span class="grid h-9 w-9 place-items-center rounded-full border border-border-strong bg-white text-small font-semibold text-primary">03</span><h3 class="font-sans text-heading3 font-semibold text-text">Приділіть хвилину щодня</h3><p class="text-small text-muted">Відмічайте порції та самопочуття. Зважуйте регулярно, щоб бачити зміни.</p></li>
+            <li class="grid content-start gap-2" data-aos="fade-up" data-aos-delay="0"><span class="grid h-9 w-9 place-items-center rounded-full border border-border-strong bg-surface text-small font-semibold text-primary">01</span><h3 class="font-sans text-heading3 font-semibold text-text">Познайомте нас із другом</h3><p class="text-small text-muted">Додайте ім'я, породу, вік і фото. Визначте здорову межу ваги разом із ветеринаром.</p></li>
+            <li class="grid content-start gap-2" data-aos="fade-up" data-aos-delay="100"><span class="grid h-9 w-9 place-items-center rounded-full border border-border-strong bg-surface text-small font-semibold text-primary">02</span><h3 class="font-sans text-heading3 font-semibold text-text">Запишіть перші показники</h3><p class="text-small text-muted">Додайте актуальну вагу й добову норму їжі. Це початок вашої спільної історії.</p></li>
+            <li class="grid content-start gap-2" data-aos="fade-up" data-aos-delay="200"><span class="grid h-9 w-9 place-items-center rounded-full border border-border-strong bg-surface text-small font-semibold text-primary">03</span><h3 class="font-sans text-heading3 font-semibold text-text">Приділіть хвилину щодня</h3><p class="text-small text-muted">Відмічайте порції та самопочуття. Зважуйте регулярно, щоб бачити зміни.</p></li>
           </ol>
         </div>
       </section>
@@ -229,7 +230,7 @@
         </div>
         <div id="pet-diary-content" class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8 grid items-start gap-6 wide:grid-cols-diary">
           <!-- Бічне меню переходить до профілю, ваги та харчування в межах макета. -->
-          <aside class="grid gap-4 rounded-card bg-white p-4 shadow-card" aria-label="Мій простір">
+          <aside class="grid gap-4 rounded-card bg-surface p-4 shadow-card" aria-label="Мій простір">
             <nav aria-label="Розділи щоденника">
               <p class="text-caption font-semibold text-primary">Мій простір</p>
               <ul class="mt-2 flex flex-wrap gap-1 wide:flex-nowrap wide:flex-col">
@@ -262,7 +263,7 @@
               <div class="hidden w-full flex-wrap items-end justify-between gap-4">
                 <div class="grid min-w-0 flex-1 gap-1">
                   <label class="text-small font-semibold" for="pet-profile-select">Профіль улюбленця</label>
-                  <select id="pet-profile-select" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+                  <select id="pet-profile-select" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
                   </select>
                 </div>
                 <button id="add-pet-profile" type="button" class="btn btn--primary btn--sm"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-plus"></use></svg> Додати улюбленця</button>
@@ -294,8 +295,8 @@
                 <ul id="ration-list" class="grid gap-1 font-medium"><li data-food="Корм «Мурчик»" data-grams="100">100 г Корм «Мурчик»</li><li data-food="смаколики" data-grams="40">40 г смаколики</li></ul>
                 <button type="button" class="btn btn--primary btn--block" data-ration-action="replace"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-plus"></use></svg> Встановити новий раціон</button>
                 <form id="ration-form" class="hidden gap-4" hidden>
-                  <div class="grid gap-1"><label class="text-small font-semibold" for="ration-food">Назва корму або продукту</label><input id="ration-food" name="food" type="text" maxlength="80" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
-                  <div class="grid gap-1"><label class="text-small font-semibold" for="ration-grams">Кількість, г</label><input id="ration-grams" name="grams" type="number" min="1" max="10000" step="1" required inputmode="numeric" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
+                  <div class="grid gap-1"><label class="text-small font-semibold" for="ration-food">Назва корму або продукту</label><input id="ration-food" name="food" type="text" maxlength="80" required class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text"></div>
+                  <div class="grid gap-1"><label class="text-small font-semibold" for="ration-grams">Кількість, г</label><input id="ration-grams" name="grams" type="number" min="1" max="10000" step="1" required inputmode="numeric" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text"></div>
                   <div class="flex flex-wrap gap-3"><button id="ration-submit" type="submit" class="btn btn--primary btn--sm">Додати до раціону</button><button id="ration-cancel" type="button" class="btn btn--outline btn--sm">Скасувати</button></div>
                 </form>
               </article>
@@ -317,7 +318,7 @@
                   <div><h3 class="font-sans text-heading3 font-semibold text-text">Нотатка на сьогодні</h3><p class="text-muted text-small">Самопочуття, активність, спостереження</p></div>
                 </header>
                 <form id="note-form" class="grid gap-4">
-                  <div class="grid gap-1"><label id="note-label" class="text-small font-semibold" for="note">Як почувається Марс?</label><textarea id="note" name="note" rows="3" class="min-h-11 w-full resize-y rounded-lg border border-border-strong bg-white px-4 py-2 text-base font-normal text-text ">Активний на прогулянці. Апетит хороший, сніданок та обід з'їв повністю. Вечірня порція — о 19:00.</textarea></div>
+                  <div class="grid gap-1"><label id="note-label" class="text-small font-semibold" for="note">Як почувається Марс?</label><textarea id="note" name="note" rows="3" class="min-h-11 w-full resize-y rounded-lg border border-border-strong bg-surface px-4 py-2 text-base font-normal text-text ">Активний на прогулянці. Апетит хороший, сніданок та обід з'їв повністю. Вечірня порція — о 19:00.</textarea></div>
                   <div class="flex flex-wrap items-center gap-x-4 gap-y-2"><button type="submit" class="btn btn--primary btn--sm">Зберегти нотатку</button>
                     <p id="note-save-status" class="badge badge--success" role="status" aria-live="polite"><svg class="h-5 w-5 flex-none" aria-hidden="true"><use href="#icon-circle-check"></use></svg><span>Збережено в цьому браузері</span></p></div>
                 </form>
@@ -327,7 +328,7 @@
         </div>
       </section>
 
-      <dialog id="pet-profile-dialog" class="fixed inset-0 m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl border border-border bg-white p-0 text-text shadow-2xl backdrop:bg-text/60" aria-labelledby="pet-profile-dialog-title">
+      <dialog id="pet-profile-dialog" class="fixed inset-0 m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl border border-border bg-surface p-0 text-text shadow-2xl backdrop:bg-text/60" aria-labelledby="pet-profile-dialog-title">
         <div class="grid gap-4 p-6 sm:p-8">
           <div class="flex items-start justify-between gap-4">
             <div class="grid gap-1">
@@ -342,12 +343,12 @@
               <div class="grid gap-4 sm:grid-cols-2">
                 <div class="grid gap-1">
                   <label class="text-small font-medium" for="owner-name">Ім’я</label>
-                  <input id="owner-name" name="owner-name" type="text" minlength="2" autocomplete="name" placeholder="Наприклад, Олена" aria-describedby="owner-name-error" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+                  <input id="owner-name" name="owner-name" type="text" minlength="2" autocomplete="name" placeholder="Наприклад, Олена" aria-describedby="owner-name-error" required class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
                   <p id="owner-name-error" class="hidden text-small text-red-700" role="alert"></p>
                 </div>
                 <div class="grid gap-1">
                   <label class="text-small font-medium" for="owner-email">Електронна пошта</label>
-                  <input id="owner-email" name="owner-email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" aria-describedby="owner-email-error" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+                  <input id="owner-email" name="owner-email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" aria-describedby="owner-email-error" required class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
                   <p id="owner-email-error" class="hidden text-small text-red-700" role="alert"></p>
                 </div>
               </div>
@@ -358,30 +359,30 @@
               <div class="grid gap-4 sm:grid-cols-2">
                 <div class="grid gap-1">
                   <label class="text-small font-medium" for="pet-name">Ім’я улюбленця</label>
-                  <input id="pet-name" name="pet-name" type="text" minlength="2" required aria-describedby="pet-name-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+                  <input id="pet-name" name="pet-name" type="text" minlength="2" required aria-describedby="pet-name-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
                   <p id="pet-name-error" class="hidden text-small text-red-700" role="alert"></p>
                 </div>
-                <div class="grid gap-1"><label class="text-small font-medium" for="pet-species">Вид</label><select id="pet-species" name="pet-species" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"><option value="">Оберіть вид</option><option value="Собака">Собака</option><option value="Кіт">Кіт</option><option value="Інша тварина">Інша тварина</option></select></div>
-                <div class="grid gap-1"><label class="text-small font-medium" for="pet-breed">Порода <span class="text-muted">(необов’язково)</span></label><input id="pet-breed" name="pet-breed" type="text" maxlength="80" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
-                <div class="grid gap-1"><label class="text-small font-medium" for="pet-sex">Стать <span class="text-muted">(необов’язково)</span></label><select id="pet-sex" name="pet-sex" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"><option value="">Не вказано</option><option value="Самець">Самець</option><option value="Самка">Самка</option></select></div>
+                <div class="grid gap-1"><label class="text-small font-medium" for="pet-species">Вид</label><select id="pet-species" name="pet-species" required class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text"><option value="">Оберіть вид</option><option value="Собака">Собака</option><option value="Кіт">Кіт</option><option value="Інша тварина">Інша тварина</option></select></div>
+                <div class="grid gap-1"><label class="text-small font-medium" for="pet-breed">Порода <span class="text-muted">(необов’язково)</span></label><input id="pet-breed" name="pet-breed" type="text" maxlength="80" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text"></div>
+                <div class="grid gap-1"><label class="text-small font-medium" for="pet-sex">Стать <span class="text-muted">(необов’язково)</span></label><select id="pet-sex" name="pet-sex" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text"><option value="">Не вказано</option><option value="Самець">Самець</option><option value="Самка">Самка</option></select></div>
                 <div class="grid gap-1">
                   <label class="text-small font-medium" for="pet-birthdate">Дата народження <span class="text-muted">(необов’язково)</span></label>
-                  <input id="pet-birthdate" name="pet-birthdate" type="date" aria-describedby="pet-birthdate-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+                  <input id="pet-birthdate" name="pet-birthdate" type="date" aria-describedby="pet-birthdate-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
                   <p id="pet-birthdate-error" class="hidden text-small text-red-700" role="alert"></p>
                 </div>
                 <div class="grid gap-1">
                   <label class="text-small font-medium" for="pet-photo">Фото <span class="text-muted">(до 2 МБ)</span></label>
-                  <input id="pet-photo" name="pet-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="pet-photo-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-small text-text">
+                  <input id="pet-photo" name="pet-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="pet-photo-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-small text-text">
                   <p id="pet-photo-error" class="hidden text-small text-red-700" role="alert"></p>
                 </div>
                 <img id="pet-photo-preview" class="hidden h-32 w-32 rounded-xl object-cover" alt="Попередній перегляд фото улюбленця">
-                <div class="grid gap-1"><label class="text-small font-medium" for="pet-current-weight">Поточна вага, кг <span class="text-muted">(необов’язково)</span></label><input id="pet-current-weight" name="pet-current-weight" type="number" min="1" max="60" step="0.1" inputmode="decimal" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
+                <div class="grid gap-1"><label class="text-small font-medium" for="pet-current-weight">Поточна вага, кг <span class="text-muted">(необов’язково)</span></label><input id="pet-current-weight" name="pet-current-weight" type="number" min="1" max="60" step="0.1" inputmode="decimal" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text"></div>
               </div>
               <fieldset class="grid gap-2">
                 <legend class="text-small font-medium">Здорова межа ваги, кг <span class="text-muted">(необов’язково)</span></legend>
                 <div class="grid gap-4 sm:grid-cols-2">
-                  <div class="grid gap-1"><label class="text-small" for="pet-weight-min">Мінімум</label><input id="pet-weight-min" name="pet-weight-min" type="number" min="1" max="60" step="0.1" inputmode="decimal" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
-                  <div class="grid gap-1"><label class="text-small" for="pet-weight-max">Максимум</label><input id="pet-weight-max" name="pet-weight-max" type="number" min="1" max="60" step="0.1" inputmode="decimal" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
+                  <div class="grid gap-1"><label class="text-small" for="pet-weight-min">Мінімум</label><input id="pet-weight-min" name="pet-weight-min" type="number" min="1" max="60" step="0.1" inputmode="decimal" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text"></div>
+                  <div class="grid gap-1"><label class="text-small" for="pet-weight-max">Максимум</label><input id="pet-weight-max" name="pet-weight-max" type="number" min="1" max="60" step="0.1" inputmode="decimal" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text"></div>
                 </div>
               </fieldset>
             </fieldset>
@@ -406,14 +407,14 @@
             <form id="weight-form" class="card grid grid-cols-1 gap-4 md:grid-cols-2" novalidate aria-labelledby="weight-check-title">
               <div class="grid gap-1 md:col-span-2">
                 <label class="text-small font-semibold" for="weight-unit">Одиниця вимірювання</label>
-                <select class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" id="weight-unit" name="weight-unit">
+                <select class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" id="weight-unit" name="weight-unit">
                   <option value="kg">Кілограми (кг)</option>
                   <option value="g">Грами (г)</option>
                 </select>
               </div>
               <div class="grid gap-1">
                 <label class="text-small font-semibold" for="prev-weight">Попередня вага, <span id="prev-weight-unit">кг</span></label>
-                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="prev-weight" name="prev-weight" min="0.001" max="60" step="0.001" required value="11.2" inputmode="decimal" aria-describedby="prev-source-note error-prev-weight" aria-invalid="false">
+                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" type="number" id="prev-weight" name="prev-weight" min="0.001" max="60" step="0.001" required value="11.2" inputmode="decimal" aria-describedby="prev-source-note error-prev-weight" aria-invalid="false">
                 <p id="prev-source-note" class="text-small text-muted" aria-live="polite"></p>
                 <div class="flex flex-wrap gap-2">
                   <button class="inline-flex min-h-11 items-center rounded-lg px-2 text-small font-semibold text-primary underline underline-offset-2 transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" type="button" id="prev-unlock-btn">Змінити вручну</button>
@@ -424,7 +425,7 @@
 
               <div class="grid content-start gap-1">
                 <label class="text-small font-semibold" for="curr-weight">Поточна вага, <span id="curr-weight-unit">кг</span></label>
-                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="curr-weight" name="curr-weight" min="0.001" max="60" step="0.001" required value="11.5" inputmode="decimal" aria-describedby="error-curr-weight" aria-invalid="false">
+                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" type="number" id="curr-weight" name="curr-weight" min="0.001" max="60" step="0.001" required value="11.5" inputmode="decimal" aria-describedby="error-curr-weight" aria-invalid="false">
                 <p id="error-curr-weight" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
               </div>
 
@@ -433,7 +434,7 @@
                   <span>Дата зважування</span>
                   <span><output id="days-output" for="weighing-date">14</output> днів від попереднього</span>
                 </label>
-                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="date" id="weighing-date" name="weighing-date" required aria-describedby="days-output error-days" aria-invalid="false">
+                <input class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" type="date" id="weighing-date" name="weighing-date" required aria-describedby="days-output error-days" aria-invalid="false">
                 <p id="error-days" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
               </div>
 
@@ -442,11 +443,11 @@
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div class="grid gap-1">
                     <label class="text-small font-medium" for="range-min">Мінімум</label>
-                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="range-min" name="range-min" min="0.001" max="60" step="0.001" required value="10" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
+                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" type="number" id="range-min" name="range-min" min="0.001" max="60" step="0.001" required value="10" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
                   </div>
                   <div class="grid gap-1">
                     <label class="text-small font-medium" for="range-max">Максимум</label>
-                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" type="number" id="range-max" name="range-max" min="0.001" max="60" step="0.001" required value="13" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
+                    <input class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" type="number" id="range-max" name="range-max" min="0.001" max="60" step="0.001" required value="13" inputmode="decimal" aria-describedby="error-range" aria-invalid="false">
                   </div>
                 </div>
                 <p id="error-range" role="alert" class="hidden text-small badge--warning rounded-lg px-4 py-2"></p>
@@ -454,7 +455,7 @@
 
               <div class="grid gap-1">
                 <label class="text-small font-semibold" for="sensitivity">Чутливість сповіщення</label>
-                <select class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text" id="sensitivity" name="sensitivity" aria-describedby="error-sensitivity" aria-invalid="false">
+                <select class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text" id="sensitivity" name="sensitivity" aria-describedby="error-sensitivity" aria-invalid="false">
                   <option value="2">Чутлива (2%)</option>
                   <option value="3" selected>Стандартна (3%)</option>
                   <option value="5">М'яка (5%)</option>
@@ -563,10 +564,10 @@
         <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
           <h2 class="font-sans text-heading2 font-bold" id="faq-title">Питання, які виникають перед стартом.</h2>
           <section class="mt-8 grid max-w-faq gap-4" aria-label="Відповіді на поширені запитання">
-            <details class="rounded-xl border border-border bg-white px-6 py-4 transition-card duration-300 hover:shadow-md" data-aos="fade-up" data-aos-delay="0"><summary class="min-h-11 cursor-pointer font-semibold ">Це справді безкоштовно?</summary><p class="mt-2 text-small text-muted">Так. Створіть профіль улюбленця та ведіть щоденник ваги й харчування без платіжної картки.</p></details>
-            <details class="rounded-xl border border-border bg-white px-6 py-4 transition-card duration-300 hover:shadow-md" data-aos="fade-up" data-aos-delay="100"><summary class="min-h-11 cursor-pointer font-semibold ">Як визначити добову норму?</summary><p class="mt-2 text-small text-muted">Погодьте норму з ветеринаром. Внесіть грами та калорійність корму — щоденник покаже прогрес і залишок.</p></details>
-            <details class="rounded-xl border border-border bg-white px-6 py-4 transition-card duration-300 hover:shadow-md" data-aos="fade-up" data-aos-delay="200"><summary class="min-h-11 cursor-pointer font-semibold ">Що робити, якщо вага різко змінилася?</summary><p class="mt-2 text-small text-muted">Перевірте зважування й зверніться до ветеринара. Графік допоможе помітити зміни, але не ставить діагноз.</p></details>
-            <details class="rounded-xl border border-border bg-white px-6 py-4 transition-card duration-300 hover:shadow-md" data-aos="fade-up" data-aos-delay="300"><summary class="min-h-11 cursor-pointer font-semibold ">Хто бачить мої записи?</summary><p class="mt-2 text-small text-muted">Щоденник доступний у вашому обліковому записі. Ви самі вирішуєте, яку інформацію показати ветеринару.</p></details>
+            <details class="rounded-xl border border-border bg-surface px-6 py-4 transition-card duration-300 hover:shadow-md" data-aos="fade-up" data-aos-delay="0"><summary class="min-h-11 cursor-pointer font-semibold ">Це справді безкоштовно?</summary><p class="mt-2 text-small text-muted">Так. Створіть профіль улюбленця та ведіть щоденник ваги й харчування без платіжної картки.</p></details>
+            <details class="rounded-xl border border-border bg-surface px-6 py-4 transition-card duration-300 hover:shadow-md" data-aos="fade-up" data-aos-delay="100"><summary class="min-h-11 cursor-pointer font-semibold ">Як визначити добову норму?</summary><p class="mt-2 text-small text-muted">Погодьте норму з ветеринаром. Внесіть грами та калорійність корму — щоденник покаже прогрес і залишок.</p></details>
+            <details class="rounded-xl border border-border bg-surface px-6 py-4 transition-card duration-300 hover:shadow-md" data-aos="fade-up" data-aos-delay="200"><summary class="min-h-11 cursor-pointer font-semibold ">Що робити, якщо вага різко змінилася?</summary><p class="mt-2 text-small text-muted">Перевірте зважування й зверніться до ветеринара. Графік допоможе помітити зміни, але не ставить діагноз.</p></details>
+            <details class="rounded-xl border border-border bg-surface px-6 py-4 transition-card duration-300 hover:shadow-md" data-aos="fade-up" data-aos-delay="300"><summary class="min-h-11 cursor-pointer font-semibold ">Хто бачить мої записи?</summary><p class="mt-2 text-small text-muted">Щоденник доступний у вашому обліковому записі. Ви самі вирішуєте, яку інформацію показати ветеринару.</p></details>
           </section>
         </div>
       </section>
@@ -595,22 +596,22 @@
             <form id="feedbackForm" class="grid grid-cols-1 gap-5 md:grid-cols-2" action="#" method="post" aria-labelledby="feedback-title">
               <div class="grid content-start gap-1">
                 <label class="text-small font-semibold" for="feedback-name">Ім’я</label>
-                <input id="feedback-name" name="name" type="text" autocomplete="name" required aria-describedby="feedback-name-error" class="peer min-h-12 w-full rounded-lg border border-border-strong bg-white px-4 py-3 text-base text-text transition-colors hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary-soft aria-[invalid=true]:border-red-600 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-200 data-[state=success]:border-success data-[state=success]:ring-2 data-[state=success]:ring-success-bg">
+                <input id="feedback-name" name="name" type="text" autocomplete="name" required aria-describedby="feedback-name-error" class="peer min-h-12 w-full rounded-lg border border-border-strong bg-surface px-4 py-3 text-base text-text transition-colors hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary-soft aria-[invalid=true]:border-red-600 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-200 data-[state=success]:border-success data-[state=success]:ring-2 data-[state=success]:ring-success-bg">
                 <p id="feedback-name-error" class="hidden text-small text-red-700 peer-aria-[invalid=true]:block">Введіть ім’я.</p>
               </div>
               <div class="grid content-start gap-1">
                 <label class="text-small font-semibold" for="feedback-email">Емейл</label>
-                <input id="feedback-email" name="email" type="email" autocomplete="email" required aria-describedby="feedback-email-error" class="peer min-h-12 w-full rounded-lg border border-border-strong bg-white px-4 py-3 text-base text-text transition-colors hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary-soft aria-[invalid=true]:border-red-600 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-200 data-[state=success]:border-success data-[state=success]:ring-2 data-[state=success]:ring-success-bg">
+                <input id="feedback-email" name="email" type="email" autocomplete="email" required aria-describedby="feedback-email-error" class="peer min-h-12 w-full rounded-lg border border-border-strong bg-surface px-4 py-3 text-base text-text transition-colors hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary-soft aria-[invalid=true]:border-red-600 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-200 data-[state=success]:border-success data-[state=success]:ring-2 data-[state=success]:ring-success-bg">
                 <p id="feedback-email-error" class="hidden text-small text-red-700 peer-aria-[invalid=true]:block">Введіть коректну електронну адресу.</p>
               </div>
               <div class="grid content-start gap-1">
                 <label class="text-small font-semibold" for="feedback-phone">Телефон <span class="text-muted">(необов’язково)</span></label>
-                <input id="feedback-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="feedback-phone-error" class="peer min-h-12 w-full rounded-lg border border-border-strong bg-white px-4 py-3 text-base text-text transition-colors hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary-soft aria-[invalid=true]:border-red-600 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-200 data-[state=success]:border-success data-[state=success]:ring-2 data-[state=success]:ring-success-bg">
+                <input id="feedback-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="feedback-phone-error" class="peer min-h-12 w-full rounded-lg border border-border-strong bg-surface px-4 py-3 text-base text-text transition-colors hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary-soft aria-[invalid=true]:border-red-600 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-200 data-[state=success]:border-success data-[state=success]:ring-2 data-[state=success]:ring-success-bg">
                 <p id="feedback-phone-error" class="hidden text-small text-red-700 peer-aria-[invalid=true]:block">Перевірте номер телефону.</p>
               </div>
               <div class="grid content-start gap-1 md:col-span-2">
                 <label class="text-small font-semibold" for="feedback-expectations">Ваші очікування від програми</label>
-                <textarea id="feedback-expectations" name="expectations" rows="5" required aria-describedby="feedback-expectations-error" class="peer min-h-32 w-full resize-y rounded-lg border border-border-strong bg-white px-4 py-3 text-base text-text transition-colors hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary-soft aria-[invalid=true]:border-red-600 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-200 data-[state=success]:border-success data-[state=success]:ring-2 data-[state=success]:ring-success-bg"></textarea>
+                <textarea id="feedback-expectations" name="expectations" rows="5" required aria-describedby="feedback-expectations-error" class="peer min-h-32 w-full resize-y rounded-lg border border-border-strong bg-surface px-4 py-3 text-base text-text transition-colors hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary-soft aria-[invalid=true]:border-red-600 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-200 data-[state=success]:border-success data-[state=success]:ring-2 data-[state=success]:ring-success-bg"></textarea>
                 <p id="feedback-expectations-error" class="hidden text-small text-red-700 peer-aria-[invalid=true]:block">Опишіть, чого ви очікуєте від програми.</p>
               </div>
               <div class="grid content-start gap-1 md:col-span-2">
@@ -622,7 +623,7 @@
               </div>
               <button type="submit" class="min-h-12 w-full rounded-xl bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary focus-visible:ring-offset-2 active:bg-primary-active md:col-span-2">Надіслати</button>
             </form>
-            <dialog id="feedbackSuccessDialog" class="fixed inset-0 m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-white p-0 text-text shadow-2xl backdrop:bg-text/60" aria-labelledby="feedback-success-title" aria-describedby="feedback-success-description">
+            <dialog id="feedbackSuccessDialog" class="fixed inset-0 m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-surface p-0 text-text shadow-2xl backdrop:bg-text/60" aria-labelledby="feedback-success-title" aria-describedby="feedback-success-description">
               <div class="grid justify-items-center gap-4 p-6 text-center sm:p-8">
                 <svg class="h-12 w-12 text-success" aria-hidden="true" viewBox="0 0 24 24" fill="none">
                   <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"></circle>
@@ -649,7 +650,7 @@
     </main>
 
     <!-- Підвал містить короткий опис, допоміжні посилання та контактну пошту. -->
-    <footer class="border-t border-border bg-white py-8">
+    <footer class="border-t border-border bg-surface py-8">
       <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8 grid gap-6 tablet:grid-cols-footer">
         <section aria-label="Про щоденник"><a href="#top" class="mb-2 inline-flex min-h-11 items-center gap-2 text-lead font-semibold text-text no-underline"><span>Пухнастий друг</span></a><p class="text-muted">Більше спокою вам. Більше здорових днів вашому другу.</p></section>
         <nav aria-label="Допоміжна навігація"><ul class="flex flex-wrap gap-6"><li><a href="#" class="inline-flex min-h-11 items-center text-small text-muted no-underline transition-colors duration-200 hover:text-primary">Про нас</a></li><li><a href="#" class="inline-flex min-h-11 items-center text-small text-muted no-underline transition-colors duration-200 hover:text-primary">Підтримка</a></li><li><a href="#" class="inline-flex min-h-11 items-center text-small text-muted no-underline transition-colors duration-200 hover:text-primary">Конфіденційність</a></li></ul></nav>

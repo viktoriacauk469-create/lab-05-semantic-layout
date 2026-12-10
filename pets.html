@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мій простір — Пухнастий друг</title>
     <meta name="description" content="Увійдіть до свого простору або створіть профіль власника та щоденники улюбленців.">
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/output.css">
   </head>
   <body class="m-0 bg-background text-text font-sans text-base leading-6">
     <a href="#main" class="absolute -top-skip left-4 z-20 rounded-lg bg-primary px-4 py-2 text-white focus:top-2 focus-visible:ring-4 focus-visible:ring-primary-soft">Перейти до змісту</a>
-    <header class="sticky top-0 z-10 border-b border-border bg-white">
+    <header class="sticky top-0 z-10 border-b border-border bg-surface">
       <div class="mx-auto flex min-h-16 w-full max-w-container items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
         <a href="index.html" class="inline-flex min-h-11 items-center gap-2 text-lead font-semibold text-text no-underline">
           <img class="h-11 w-11 object-contain" src="assets/images/logo.png" alt="" width="44" height="44">
@@ -30,12 +31,12 @@
           <form id="owner-form" class="grid gap-4">
             <div id="owner-name-field" class="hidden grid gap-1" hidden>
               <label for="owner-name" class="text-small font-semibold">Ваше ім’я</label>
-              <input id="owner-name" name="owner-name" type="text" minlength="2" autocomplete="name" placeholder="Наприклад, Олена" aria-describedby="owner-name-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <input id="owner-name" name="owner-name" type="text" minlength="2" autocomplete="name" placeholder="Наприклад, Олена" aria-describedby="owner-name-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
               <p id="owner-name-error" class="hidden text-small text-red-700" role="alert"></p>
             </div>
             <div class="grid gap-1">
               <label for="owner-email" class="text-small font-semibold">Електронна пошта</label>
-              <input id="owner-email" name="owner-email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" aria-describedby="owner-email-error" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <input id="owner-email" name="owner-email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" aria-describedby="owner-email-error" required class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
               <p id="owner-email-error" class="hidden text-small text-red-700" role="alert"></p>
             </div>
             <p class="rounded-xl bg-secondary-soft p-4 text-small text-secondary-strong">Це навчальний прототип: вхід лише за поштою, дані зберігаються в цьому браузері. Це не захищений обліковий запис.</p>
@@ -64,12 +65,12 @@
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="grid gap-1">
               <label for="pet-name" class="text-small font-semibold">Ім’я</label>
-              <input id="pet-name" name="pet-name" type="text" minlength="2" required aria-describedby="pet-name-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <input id="pet-name" name="pet-name" type="text" minlength="2" required aria-describedby="pet-name-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
               <p id="pet-name-error" class="hidden text-small text-red-700" role="alert"></p>
             </div>
             <div class="grid gap-1">
               <label for="pet-species" class="text-small font-semibold">Вид</label>
-              <select id="pet-species" name="pet-species" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <select id="pet-species" name="pet-species" required class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
                 <option value="">Оберіть вид</option>
                 <option value="Собака">Собака</option>
                 <option value="Кіт">Кіт</option>
@@ -78,20 +79,20 @@
             </div>
             <div id="other-species-field" class="hidden grid gap-1" hidden>
               <label for="other-species" class="text-small font-semibold">Яка саме тварина?</label>
-              <input id="other-species" name="other-species" type="text" maxlength="80" placeholder="Наприклад, папуга або кролик" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <input id="other-species" name="other-species" type="text" maxlength="80" placeholder="Наприклад, папуга або кролик" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
             </div>
             <div class="grid gap-1">
               <label for="pet-breed" class="text-small font-semibold">Порода <span class="font-normal text-muted">(необов’язково)</span></label>
-              <input id="pet-breed" name="pet-breed" type="text" maxlength="80" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <input id="pet-breed" name="pet-breed" type="text" maxlength="80" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
             </div>
             <div class="grid gap-1">
               <label for="pet-birthdate" class="text-small font-semibold">Дата народження <span class="font-normal text-muted">(необов’язково)</span></label>
-              <input id="pet-birthdate" name="pet-birthdate" type="date" aria-describedby="pet-birthdate-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <input id="pet-birthdate" name="pet-birthdate" type="date" aria-describedby="pet-birthdate-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-base text-text">
               <p id="pet-birthdate-error" class="hidden text-small text-red-700" role="alert"></p>
             </div>
             <div class="grid gap-1">
               <label for="pet-photo" class="text-small font-semibold">Фото для профілю <span class="font-normal text-muted">(необов’язково, до 2 МБ)</span></label>
-              <input id="pet-photo" name="pet-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="pet-photo-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-small text-text">
+              <input id="pet-photo" name="pet-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="pet-photo-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-surface px-4 py-2 text-small text-text">
               <p id="pet-photo-error" class="hidden text-small text-red-700" role="alert"></p>
               <img id="pet-photo-preview" class="hidden h-32 w-32 rounded-xl object-cover" alt="Попередній перегляд фото улюбленця">
             </div>
@@ -110,7 +111,7 @@
         </section>
       </section>
     </main>
-    <footer class="border-t border-border bg-white py-6">
+    <footer class="border-t border-border bg-surface py-6">
       <p class="mx-auto w-full max-w-container px-4 text-small text-muted sm:px-6 lg:px-8">Демо-дані зберігаються лише в цьому браузері.</p>
     </footer>
     <script src="js/pets.js" defer></script>

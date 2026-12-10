@@ -2,6 +2,80 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --color-bg: #fbfaff;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f3f0ff;
+  --color-tint: #f3f0ff;
+
+  --color-text: #1f1b4d;
+  --color-muted: #5f5b85;
+  --color-disabled: #9994b8;
+
+  --color-primary: #5b3fd6;
+  --color-primary-hover: #4a31b8;
+  --color-primary-active: #3b278f;
+  --color-primary-soft: #ede7ff;
+  --color-on-primary: #ffffff;
+
+  --color-secondary-strong: #285f9e;
+  --color-secondary-soft: #e3effc;
+
+  --color-border: #d9d3f2;
+  --color-border-strong: #7c73b4;
+  --color-focus: #6d4fe8;
+  --shadow-card: 0 1px 3px rgba(31, 27, 77, 0.08);
+
+  --color-success: #17694b;
+  --color-success-bg: #e6f6ef;
+  --color-warning: #8a5a00;
+  --color-warning-bg: #fff4db;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fee2e2;
+
+  --hero-overlay-strong: rgba(243, 240, 255, 0.96);
+  --hero-overlay-mid: rgba(243, 240, 255, 0.88);
+  --hero-overlay-soft: rgba(243, 240, 255, 0.2);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #110f1f;
+  --color-surface: #19162e;
+  --color-surface-elevated: #231f3f;
+  --color-tint: #231f3f;
+
+  --color-text: #eeecfa;
+  --color-muted: #aba6cc;
+  --color-disabled: #69648a;
+
+  --color-primary: #8f79f7;
+  --color-primary-hover: #a492fa;
+  --color-primary-active: #7960ee;
+  --color-primary-soft: #2a2252;
+  --color-on-primary: #110f1f;
+
+  --color-secondary-strong: #7bb5f7;
+  --color-secondary-soft: #1c2d45;
+
+  --color-border: #2f2a52;
+  --color-border-strong: #6e669e;
+  --color-focus: #a492fa;
+  --shadow-card: 0 4px 16px rgba(5, 4, 15, 0.45);
+
+  --color-success: #5cd6a5;
+  --color-success-bg: #143328;
+  --color-warning: #f5be4f;
+  --color-warning-bg: #382a10;
+  --color-danger: #f87171;
+  --color-danger-bg: #3b181e;
+
+  --hero-overlay-strong: rgba(17, 15, 31, 0.96);
+  --hero-overlay-mid: rgba(17, 15, 31, 0.88);
+  --hero-overlay-soft: rgba(17, 15, 31, 0.35);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -55,34 +129,65 @@
 }
 
 @layer base {
+  body {
+    @apply bg-background text-text transition-colors duration-fast motion-reduce:transition-none;
+  }
+
   a {
-    @apply text-primary;
+    @apply text-primary hover:text-primary-hover;
   }
 
   a,
   button,
   summary,
   input,
+  select,
   textarea {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    @apply border-border bg-surface text-text placeholder:text-disabled disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  dialog {
+    @apply border border-border bg-elevated text-text;
+  }
+
+  dialog::backdrop {
+    background: rgba(5, 4, 15, 0.65);
+  }
+
+  table {
+    @apply border-border text-text;
+  }
+
+  th {
+    @apply bg-tint text-text;
+  }
+
+  td {
+    @apply border-border;
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent px-6 font-sans text-base font-semibold no-underline transition-colors duration-fast motion-reduce:transition-none;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent px-6 font-sans text-base font-semibold no-underline transition-colors duration-fast disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none;
   }
 
   .btn--primary {
-    @apply bg-primary text-white hover:bg-primary-hover active:bg-primary-active focus-visible:ring-4 focus-visible:ring-primary-soft;
+    @apply bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-active focus-visible:ring-4 focus-visible:ring-primary-soft;
   }
 
   .btn--outline {
-    @apply border-secondary-strong bg-white text-secondary-strong hover:bg-secondary-soft active:bg-primary-soft;
+    @apply border-secondary-strong bg-surface text-secondary-strong hover:bg-secondary-soft active:bg-primary-soft;
   }
 
   .btn--white {
-    @apply bg-white text-secondary-strong hover:bg-primary-soft active:bg-primary-soft;
+    @apply bg-surface text-secondary-strong hover:bg-primary-soft active:bg-primary-soft;
   }
 
   .btn--sm {
@@ -94,7 +199,7 @@
   }
 
   .card {
-    @apply grid content-start gap-4 rounded-card border border-border bg-white p-6 shadow-card transition-card duration-300 hover:shadow-md motion-reduce:transition-none;
+    @apply grid content-start gap-4 rounded-card border border-border bg-surface p-6 shadow-card transition-card duration-300 hover:shadow-md motion-reduce:transition-none;
   }
 
   .badge {
@@ -123,16 +228,16 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(rgba(243, 240, 255, 0.88), rgba(243, 240, 255, 0.88));
+  background: linear-gradient(var(--hero-overlay-mid), var(--hero-overlay-mid));
 }
 
 @media (min-width: 900px) {
   #top > div:first-child::after {
     background: linear-gradient(
       90deg,
-      rgba(243, 240, 255, 0.96) 0%,
-      rgba(243, 240, 255, 0.88) 40%,
-      rgba(243, 240, 255, 0.2) 75%,
+      var(--hero-overlay-strong) 0%,
+      var(--hero-overlay-mid) 40%,
+      var(--hero-overlay-soft) 75%,
       transparent 100%
     );
   }
@@ -152,4 +257,9 @@
   header.sticky nav li {
     scroll-snap-align: start;
   }
+}
+
+/* Трохи пом'якшуємо яскравість фото у темній темі, щоб не різали очі */
+[data-theme="dark"] img:not([src$=".svg"]) {
+  filter: brightness(0.94);
 }

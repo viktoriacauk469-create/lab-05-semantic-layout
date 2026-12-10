@@ -12,24 +12,35 @@ module.exports = {
     },
     extend: {
       colors: {
-        primary: "#5b3fd6",
-        "primary-hover": "#4a31b8",
-        "primary-active": "#3b278f",
-        "primary-soft": "#ede7ff",
-        "secondary-strong": "#285f9e",
-        "secondary-soft": "#e3effc",
-        background: "#fbfaff",
-        tint: "#f3f0ff",
-        text: "#1f1b4d",
-        muted: "#5f5b85",
-        success: "#17694b",
-        "success-bg": "#e6f6ef",
-        warning: "#8a5a00",
-        "warning-bg": "#fff4db",
-        border: "#d9d3f2",
-        "border-strong": "#7c73b4",
-        focus: "#6d4fe8"
-      },
+  background: "var(--color-bg)",
+  surface: "var(--color-surface)",
+  elevated: "var(--color-surface-elevated)",
+  tint: "var(--color-tint)",
+
+  text: "var(--color-text)",
+  muted: "var(--color-muted)",
+  disabled: "var(--color-disabled)",
+
+  primary: "var(--color-primary)",
+  "primary-hover": "var(--color-primary-hover)",
+  "primary-active": "var(--color-primary-active)",
+  "primary-soft": "var(--color-primary-soft)",
+  "on-primary": "var(--color-on-primary)",
+
+  "secondary-strong": "var(--color-secondary-strong)",
+  "secondary-soft": "var(--color-secondary-soft)",
+
+  border: "var(--color-border)",
+  "border-strong": "var(--color-border-strong)",
+  focus: "var(--color-focus)",
+ 
+  success: "var(--color-success)",
+  "success-bg": "var(--color-success-bg)",
+  warning: "var(--color-warning)",
+  "warning-bg": "var(--color-warning-bg)",
+  danger: "var(--color-danger)",
+  "danger-bg": "var(--color-danger-bg)"
+},
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"]
       },
@@ -84,8 +95,8 @@ module.exports = {
         card: "20px"
       },
       boxShadow: {
-        card: "0 1px 3px rgba(31, 27, 77, 0.08)"
-      },
+  card: "var(--shadow-card)"
+},
       transitionDuration: {
         fast: "150ms"
       },

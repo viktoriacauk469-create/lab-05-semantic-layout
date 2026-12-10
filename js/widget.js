@@ -390,7 +390,7 @@
       field.classList.toggle("bg-secondary-soft", readOnly);
       field.classList.toggle("text-muted", readOnly);
       field.classList.toggle("cursor-not-allowed", readOnly);
-      field.classList.toggle("bg-white", !readOnly);
+      field.classList.toggle("bg-surface", !readOnly);
       field.classList.toggle("text-text", !readOnly);
     };
 

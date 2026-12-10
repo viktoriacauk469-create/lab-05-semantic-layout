@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Галерея — Пухнастий друг</title>
     <meta name="description" content="Галерея моментів турботи: фото улюбленців, щоденних нотаток і прогресу в щоденнику «Пухнастий друг».">
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/output.css">
     <link rel="stylesheet" href="css/site-navigation.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5/dist/fancybox/fancybox.css">
@@ -13,10 +14,10 @@
   <body class="m-0 bg-background text-text font-sans text-base leading-6">
     <a href="#main" class="absolute -top-skip left-4 z-20 rounded-lg bg-primary px-4 py-2 text-white focus:top-2 focus-visible:ring-4 focus-visible:ring-primary-soft">Перейти до змісту</a>
 
-    <header class="sticky top-0 z-10 border-b border-border bg-white">
+    <header class="sticky top-0 z-10 border-b border-border bg-surface">
       <div class="mx-auto flex min-h-16 w-full max-w-container flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 sm:px-6 lg:px-8">
         <a href="index.html#top" class="main-navigation-brand inline-flex min-h-11 min-w-0 items-center gap-2 text-lead font-semibold text-text no-underline"><img class="h-11 w-11 object-contain" src="assets/images/logo.png" alt="" width="44" height="44"><span>Пухнастий друг</span></a>
-        <button class="main-navigation-toggle ml-auto min-h-11 w-11 items-center justify-center rounded-lg border border-border bg-white text-text" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-navigation">
+        <button class="main-navigation-toggle ml-auto min-h-11 w-11 items-center justify-center rounded-lg border border-border bg-surface text-text" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-navigation">
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
         </button>
         <nav id="main-navigation" class="main-navigation order-3 w-full min-w-0" aria-label="Головна навігація">
@@ -46,42 +47,42 @@
           </header>
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
-            <a href="assets/images/mars.png" data-fancybox="pet-gallery" data-caption="Марс після прогулянки — активність і гарний настрій" class="group relative block overflow-hidden rounded-card border border-border bg-white shadow-card transition-card duration-300 hover:-translate-y-0.5 hover:shadow-md">
+            <a href="assets/images/mars.png" data-fancybox="pet-gallery" data-caption="Марс після прогулянки — активність і гарний настрій" class="group relative block overflow-hidden rounded-card border border-border bg-surface shadow-card transition-card duration-300 hover:-translate-y-0.5 hover:shadow-md">
               <picture class="block"><source srcset="assets/images/mars.webp" type="image/webp"><img src="assets/images/mars.png" alt="Коргі Марс на прогулянці" loading="lazy" width="669" height="457" class="h-72 w-full object-cover transition duration-300 group-hover:scale-105"></picture>
               <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-text/70 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
                 <p class="text-small font-medium text-white">Марс після прогулянки</p>
               </div>
             </a>
 
-            <a href="assets/images/testimonial.png" data-fancybox="pet-gallery" data-caption="Спільні ритуали турботи роблять щоденник корисною звичкою" class="group relative block overflow-hidden rounded-card border border-border bg-white shadow-card transition-card duration-300 hover:-translate-y-0.5 hover:shadow-md">
+            <a href="assets/images/testimonial.png" data-fancybox="pet-gallery" data-caption="Спільні ритуали турботи роблять щоденник корисною звичкою" class="group relative block overflow-hidden rounded-card border border-border bg-surface shadow-card transition-card duration-300 hover:-translate-y-0.5 hover:shadow-md">
               <picture class="block"><source srcset="assets/images/testimonial.webp" type="image/webp"><img src="assets/images/testimonial.png" alt="Власниця обіймає свого улюбленця" loading="lazy" width="436" height="703" class="h-72 w-full object-cover transition duration-300 group-hover:scale-105"></picture>
               <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-text/70 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
                 <p class="text-small font-medium text-white">Турбота поруч щодня</p>
               </div>
             </a>
 
-            <a href="assets/images/eating.png" data-fancybox="pet-gallery" data-caption="Марс має смачний обід" class="group relative block overflow-hidden rounded-card border border-border bg-white shadow-card transition-card duration-300 hover:-translate-y-0.5 hover:shadow-md">
+            <a href="assets/images/eating.png" data-fancybox="pet-gallery" data-caption="Марс має смачний обід" class="group relative block overflow-hidden rounded-card border border-border bg-surface shadow-card transition-card duration-300 hover:-translate-y-0.5 hover:shadow-md">
               <picture class="block"><source srcset="assets/images/eating.webp" type="image/webp"><img src="assets/images/eating.png" alt="Марс їсть зі своєї миски" loading="lazy" width="554" height="554" class="h-72 w-full object-cover transition duration-300 group-hover:scale-105"></picture>
               <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-text/70 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
                 <p class="text-small font-medium text-white">Марс має смачний обід</p>
               </div>
             </a>
 
-            <a href="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=1200&q=80" data-fancybox="pet-gallery" data-caption="Регулярні нотатки про самопочуття допомагають помічати зміни вчасно" class="group relative block overflow-hidden rounded-card border border-border bg-white shadow-card transition-card duration-300 hover:-translate-y-0.5 hover:shadow-md">
+            <a href="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=1200&q=80" data-fancybox="pet-gallery" data-caption="Регулярні нотатки про самопочуття допомагають помічати зміни вчасно" class="group relative block overflow-hidden rounded-card border border-border bg-surface shadow-card transition-card duration-300 hover:-translate-y-0.5 hover:shadow-md">
               <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=800&q=80" alt="Собака уважно дивиться в камеру" loading="lazy" width="800" height="600" class="h-72 w-full object-cover transition duration-300 group-hover:scale-105">
               <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-text/70 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
                 <p class="text-small font-medium text-white">Нотатки про самопочуття</p>
               </div>
             </a>
 
-            <a href="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=1200&q=80" data-fancybox="pet-gallery" data-caption="Контроль раціону — важлива частина щоденної турботи" class="group relative block overflow-hidden rounded-card border border-border bg-white shadow-card transition-card duration-300 hover:-translate-y-0.5 hover:shadow-md">
+            <a href="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=1200&q=80" data-fancybox="pet-gallery" data-caption="Контроль раціону — важлива частина щоденної турботи" class="group relative block overflow-hidden rounded-card border border-border bg-surface shadow-card transition-card duration-300 hover:-translate-y-0.5 hover:shadow-md">
               <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&q=80" alt="Кіт поруч із мискою" loading="lazy" width="800" height="600" class="h-72 w-full object-cover transition duration-300 group-hover:scale-105">
               <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-text/70 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
                 <p class="text-small font-medium text-white">Раціон під контролем</p>
               </div>
             </a>
 
-            <a href="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1200&q=80" data-fancybox="pet-gallery" data-caption="Маленькі записи щодня складаються у велику історію здоров'я" class="group relative block overflow-hidden rounded-card border border-border bg-white shadow-card transition-card duration-300 hover:-translate-y-0.5 hover:shadow-md">
+            <a href="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1200&q=80" data-fancybox="pet-gallery" data-caption="Маленькі записи щодня складаються у велику історію здоров'я" class="group relative block overflow-hidden rounded-card border border-border bg-surface shadow-card transition-card duration-300 hover:-translate-y-0.5 hover:shadow-md">
               <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=800&q=80" alt="Собака і кіт разом" loading="lazy" width="800" height="600" class="h-72 w-full object-cover transition duration-300 group-hover:scale-105">
               <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-text/70 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
                 <p class="text-small font-medium text-white">Історія здоров'я</p>
@@ -92,7 +93,7 @@
       </section>
     </main>
 
-    <footer class="border-t border-border bg-white py-8">
+    <footer class="border-t border-border bg-surface py-8">
       <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8 grid gap-6 tablet:grid-cols-footer">
         <section aria-label="Про щоденник"><a href="index.html#top" class="mb-2 inline-flex min-h-11 items-center gap-2 text-lead font-semibold text-text no-underline"><span>Пухнастий друг</span></a><p class="text-muted">Більше спокою вам. Більше здорових днів вашому другу.</p></section>
         <nav aria-label="Допоміжна навігація"><ul class="flex flex-wrap gap-6"><li><a href="gallery.html" class="inline-flex min-h-11 items-center text-small text-muted no-underline transition-colors duration-200 hover:text-primary">Галерея</a></li><li><a href="reviews.html" class="inline-flex min-h-11 items-center text-small text-muted no-underline transition-colors duration-200 hover:text-primary">Відгуки</a></li><li><a href="index.html#contacts" class="inline-flex min-h-11 items-center text-small text-muted no-underline transition-colors duration-200 hover:text-primary">Контакти</a></li></ul></nav>
