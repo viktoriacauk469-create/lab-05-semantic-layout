@@ -8,6 +8,7 @@
     <meta name="description" content="Щоденник ваги та харчування домашнього улюбленця: графік динаміки ваги, раціон і щоденні нотатки в одному місці.">
     <link rel="icon" type="image/png" href="assets/images/logo.png">
     <link rel="stylesheet" href="css/output.css">
+    <link rel="stylesheet" href="css/site-navigation.css">
     <link rel="preload" as="image" href="assets/images/hero-loop.webp" type="image/webp" fetchpriority="high">
     <style>
       @media (min-width: 1024px) {
@@ -100,20 +101,23 @@
 
     <!-- Закріплена шапка: логотип, навігація між секціями та кнопки входу/демо. -->
     <header class="sticky top-0 z-10 border-b border-border bg-white">
-      <div class="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8 flex min-h-16 flex-wrap items-center gap-x-4 gap-y-2 py-2 lg:flex-nowrap">
-        <a href="#top" class="inline-flex min-h-11 shrink-0 items-center gap-2 text-lead font-semibold text-text no-underline"><img class="h-11 w-11 object-contain" src="assets/images/logo.png" alt="" width="44" height="44"><span>Пухнастий друг</span></a>
-        <nav class="order-3 w-full overflow-x-auto tablet:w-auto tablet:flex-1 tablet:overflow-visible lg:order-none lg:min-w-0 lg:overflow-x-auto" aria-label="Головна навігація">
-          <ul class="flex flex-nowrap justify-between gap-2">
-            <li class="shrink-0"><a href="#features" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Можливості</a></li>
-            <li class="shrink-0"><a href="#how" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Як це працює</a></li>
-            <li class="shrink-0"><a href="#weight-check" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Розрахунок ваги</a></li>
-            <li class="shrink-0"><a href="gallery.html" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Галерея</a></li>
-            <li class="shrink-0"><a href="reviews.html" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Відгуки</a></li>
-            <li class="shrink-0"><a href="#faq" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Питання</a></li>
-            <li class="shrink-0"><a href="#contacts" class="inline-flex min-h-11 items-center whitespace-nowrap py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Контакти</a></li>
+      <div class="mx-auto flex min-h-16 w-full max-w-container flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 sm:px-6 lg:px-8">
+        <a href="#top" class="main-navigation-brand inline-flex min-h-11 min-w-0 items-center gap-2 text-lead font-semibold text-text no-underline"><img class="h-11 w-11 object-contain" src="assets/images/logo.png" alt="" width="44" height="44"><span>Пухнастий друг</span></a>
+        <button class="main-navigation-toggle ml-auto min-h-11 w-11 items-center justify-center rounded-lg border border-border bg-white text-text" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-navigation">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+        </button>
+        <nav id="main-navigation" class="main-navigation order-3 w-full min-w-0" aria-label="Головна навігація">
+          <ul class="flex flex-wrap gap-2">
+            <li class="min-w-0"><a href="#features" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Можливості</a></li>
+            <li class="min-w-0"><a href="#how" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Як це працює</a></li>
+            <li class="min-w-0"><a href="#weight-check" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Розрахунок ваги</a></li>
+            <li class="min-w-0"><a href="gallery.html" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Галерея</a></li>
+            <li class="min-w-0"><a href="reviews.html" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Відгуки</a></li>
+            <li class="min-w-0"><a href="#faq" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Питання</a></li>
+            <li class="min-w-0"><a href="#contacts" class="inline-flex min-h-11 items-center py-2 text-small font-medium text-text no-underline transition-colors duration-200 hover:text-primary">Контакти</a></li>
           </ul>
         </nav>
-        <div class="ml-auto flex shrink-0 items-center gap-4 login-nav-spacer">
+        <div class="ml-auto flex items-center gap-4 login-nav-spacer">
           <a href="pets.html?mode=login" class="inline-flex min-h-11 items-center font-semibold no-underline transition-colors duration-200 hover:text-primary-hover hover:underline active:text-primary-active">Увійти</a>
           <button id="register-owner-button" type="button" class="btn btn--primary">Зареєструватися</button>
         </div>
@@ -663,5 +667,6 @@
     <script src="js/widget.js" defer></script>
     <script src="js/diary.js" defer></script>
     <script src="js/profiles.js" defer></script>
+    <script src="js/site-navigation.js" defer></script>
   </body>
 </html>
