@@ -1,0 +1,60 @@
+.main-navigation-toggle {
+  display: none;
+}
+
+.main-navigation {
+  display: block;
+}
+
+.main-navigation ul {
+  justify-content: center;
+}
+
+@media (max-width: 620px) {
+  .main-navigation-toggle {
+    display: inline-flex;
+  }
+
+  .main-navigation-brand {
+    flex-shrink: 1;
+  }
+
+  header.sticky > div > div {
+    max-width: 100%;
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  header.sticky .main-navigation {
+    display: none;
+    max-height: calc(100vh - 7rem);
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: none;
+  }
+
+  header.sticky .main-navigation.is-open {
+    display: block;
+  }
+
+  header.sticky .main-navigation ul {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    justify-content: flex-start;
+  }
+
+  header.sticky .main-navigation li {
+    scroll-snap-align: none;
+  }
+
+  header.sticky .main-navigation li > a {
+    width: 100%;
+  }
+
+  body.main-navigation-open {
+    overflow: hidden;
+  }
+}
