@@ -30,11 +30,13 @@
           <form id="owner-form" class="grid gap-4">
             <div id="owner-name-field" class="hidden grid gap-1" hidden>
               <label for="owner-name" class="text-small font-semibold">Ваше ім’я</label>
-              <input id="owner-name" name="owner-name" type="text" maxlength="80" autocomplete="name" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <input id="owner-name" name="owner-name" type="text" minlength="2" autocomplete="name" placeholder="Наприклад, Олена" aria-describedby="owner-name-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <p id="owner-name-error" class="hidden text-small text-red-700" role="alert"></p>
             </div>
             <div class="grid gap-1">
               <label for="owner-email" class="text-small font-semibold">Електронна пошта</label>
-              <input id="owner-email" name="owner-email" type="email" maxlength="254" autocomplete="email" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <input id="owner-email" name="owner-email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" aria-describedby="owner-email-error" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <p id="owner-email-error" class="hidden text-small text-red-700" role="alert"></p>
             </div>
             <p class="rounded-xl bg-secondary-soft p-4 text-small text-secondary-strong">Це навчальний прототип: вхід лише за поштою, дані зберігаються в цьому браузері. Це не захищений обліковий запис.</p>
             <p id="owner-form-status" class="text-small text-primary" role="status" aria-live="polite"></p>
@@ -62,7 +64,8 @@
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="grid gap-1">
               <label for="pet-name" class="text-small font-semibold">Ім’я</label>
-              <input id="pet-name" name="pet-name" type="text" maxlength="80" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <input id="pet-name" name="pet-name" type="text" minlength="2" required aria-describedby="pet-name-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <p id="pet-name-error" class="hidden text-small text-red-700" role="alert"></p>
             </div>
             <div class="grid gap-1">
               <label for="pet-species" class="text-small font-semibold">Вид</label>
@@ -83,7 +86,14 @@
             </div>
             <div class="grid gap-1">
               <label for="pet-birthdate" class="text-small font-semibold">Дата народження <span class="font-normal text-muted">(необов’язково)</span></label>
-              <input id="pet-birthdate" name="pet-birthdate" type="date" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <input id="pet-birthdate" name="pet-birthdate" type="date" aria-describedby="pet-birthdate-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+              <p id="pet-birthdate-error" class="hidden text-small text-red-700" role="alert"></p>
+            </div>
+            <div class="grid gap-1">
+              <label for="pet-photo" class="text-small font-semibold">Фото для профілю <span class="font-normal text-muted">(необов’язково, до 2 МБ)</span></label>
+              <input id="pet-photo" name="pet-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="pet-photo-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-small text-text">
+              <p id="pet-photo-error" class="hidden text-small text-red-700" role="alert"></p>
+              <img id="pet-photo-preview" class="hidden h-32 w-32 rounded-xl object-cover" alt="Попередній перегляд фото улюбленця">
             </div>
           </div>
           <p id="create-pet-status" class="text-small text-primary" role="status" aria-live="polite"></p>

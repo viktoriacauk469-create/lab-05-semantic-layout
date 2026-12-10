@@ -34,13 +34,18 @@
     ownerFields: document.getElementById("owner-profile-fields"),
     petFields: document.getElementById("pet-profile-fields"),
     ownerName: document.getElementById("owner-name"),
+    ownerNameError: document.getElementById("owner-name-error"),
     ownerEmail: document.getElementById("owner-email"),
+    ownerEmailError: document.getElementById("owner-email-error"),
     petName: document.getElementById("pet-name"),
+    petNameError: document.getElementById("pet-name-error"),
     petSpecies: document.getElementById("pet-species"),
     petBreed: document.getElementById("pet-breed"),
     petSex: document.getElementById("pet-sex"),
     petBirthdate: document.getElementById("pet-birthdate"),
+    petBirthdateError: document.getElementById("pet-birthdate-error"),
     petPhoto: document.getElementById("pet-photo"),
+    petPhotoError: document.getElementById("pet-photo-error"),
     photoPreview: document.getElementById("pet-photo-preview"),
     currentWeight: document.getElementById("pet-current-weight"),
     weightMin: document.getElementById("pet-weight-min"),
@@ -149,6 +154,88 @@
   function clearFormStatus() {
     elements.formStatus.textContent = "";
     elements.formStatus.classList.add("hidden");
+  }
+
+  function setFieldError(field, errorElement, message) {
+    field.setCustomValidity(message);
+    field.setAttribute("aria-invalid", String(Boolean(message)));
+    errorElement.textContent = message;
+    errorElement.hidden = !message;
+    errorElement.classList.toggle("hidden", !message);
+  }
+
+  function validateOwnerName() {
+    const length = Array.from(elements.ownerName.value.trim()).length;
+    const message =
+      length === 0
+        ? "Введіть ім’я власника."
+        : length < 2
+          ? "Ім’я має містити щонайменше 2 символи."
+          : length > 100
+            ? "Ім’я має містити не більше 100 символів."
+            : "";
+    setFieldError(elements.ownerName, elements.ownerNameError, message);
+    return !message;
+  }
+
+  function validateOwnerEmail() {
+    const email = elements.ownerEmail.value.trim();
+    const message = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+      ? ""
+      : "Введіть адресу у форматі name@example.com.";
+    setFieldError(elements.ownerEmail, elements.ownerEmailError, message);
+    return !message;
+  }
+
+  function validatePetName() {
+    const length = Array.from(elements.petName.value.trim()).length;
+    const message =
+      length === 0
+        ? "Введіть ім’я улюбленця."
+        : length < 2
+          ? "Ім’я має містити щонайменше 2 символи."
+          : length > 50
+            ? "Ім’я має містити не більше 50 символів."
+            : "";
+    setFieldError(elements.petName, elements.petNameError, message);
+    return !message;
+  }
+
+  function validatePetBirthdate() {
+    const message =
+      elements.petBirthdate.value && elements.petBirthdate.value > todayString
+        ? "Дата народження не може бути пізніше сьогодні."
+        : "";
+    setFieldError(
+      elements.petBirthdate,
+      elements.petBirthdateError,
+      message,
+    );
+    return !message;
+  }
+
+  function validatePetPhoto() {
+    const file = elements.petPhoto.files[0];
+    const message =
+      file &&
+      (!["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
+        file.size > 2 * 1024 * 1024)
+        ? "Оберіть PNG, JPG або WebP розміром до 2 МБ."
+        : "";
+    setFieldError(elements.petPhoto, elements.petPhotoError, message);
+    return !message;
+  }
+
+  function clearFieldErrors() {
+    setFieldError(elements.ownerName, elements.ownerNameError, "");
+    setFieldError(elements.ownerEmail, elements.ownerEmailError, "");
+    setFieldError(elements.petName, elements.petNameError, "");
+    setFieldError(
+      elements.petBirthdate,
+      elements.petBirthdateError,
+      "",
+    );
+    setFieldError(elements.petPhoto, elements.petPhotoError, "");
   }
 
   function persistProfiles() {
@@ -447,6 +534,7 @@
     editedPetId = profile?.id || null;
     elements.form.reset();
     clearFormStatus();
+    clearFieldErrors();
     if (loadError) {
       showFormStatus(loadError);
       loadError = "";
@@ -533,20 +621,12 @@
       return;
     }
     elements.petName.value = elements.petName.value.trim();
-    elements.petName.setCustomValidity(
-      elements.petName.value ? "" : "Введіть ім’я улюбленця.",
-    );
-    if (!setRangeValidation() || !elements.form.reportValidity()) {
-      return;
-    }
-
     const file = elements.petPhoto.files[0];
-    if (
-      file &&
-      (!["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
-        file.size > 2 * 1024 * 1024)
-    ) {
-      showFormStatus("Оберіть PNG, JPG або WebP розміром до 2 МБ.");
+    validatePetName();
+    validatePetBirthdate();
+    validatePetPhoto();
+    setRangeValidation();
+    if (!elements.form.reportValidity()) {
       return;
     }
 
@@ -619,9 +699,8 @@
     clearFormStatus();
     elements.ownerName.value = elements.ownerName.value.trim();
     elements.ownerEmail.value = elements.ownerEmail.value.trim();
-    elements.ownerName.setCustomValidity(
-      elements.ownerName.value ? "" : "Введіть ім’я власника.",
-    );
+    validateOwnerName();
+    validateOwnerEmail();
     if (!elements.form.reportValidity()) {
       return;
     }
@@ -684,17 +763,19 @@
       saveProfile(event);
     }
   });
+  elements.ownerName.addEventListener("input", validateOwnerName);
+  elements.ownerEmail.addEventListener("input", validateOwnerEmail);
+  elements.petName.addEventListener("input", validatePetName);
+  elements.petBirthdate.addEventListener("input", validatePetBirthdate);
   elements.petPhoto.addEventListener("change", () => {
     const file = elements.petPhoto.files[0];
+    validatePetPhoto();
     if (!file) {
+      setPreview(null);
       return;
     }
-    if (
-      !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
-      file.size > 2 * 1024 * 1024
-    ) {
-      elements.petPhoto.value = "";
-      showFormStatus("Оберіть PNG, JPG або WebP розміром до 2 МБ.");
+    if (elements.petPhoto.validationMessage) {
+      setPreview(null);
       return;
     }
     clearFormStatus();

@@ -340,20 +340,40 @@
             <fieldset id="owner-profile-fields" class="grid gap-4">
               <legend class="text-small font-semibold">Дані власника</legend>
               <div class="grid gap-4 sm:grid-cols-2">
-                <div class="grid gap-1"><label class="text-small font-medium" for="owner-name">Ім’я</label><input id="owner-name" name="owner-name" type="text" maxlength="80" autocomplete="name" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
-                <div class="grid gap-1"><label class="text-small font-medium" for="owner-email">Електронна пошта</label><input id="owner-email" name="owner-email" type="email" maxlength="254" autocomplete="email" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
+                <div class="grid gap-1">
+                  <label class="text-small font-medium" for="owner-name">Ім’я</label>
+                  <input id="owner-name" name="owner-name" type="text" minlength="2" autocomplete="name" placeholder="Наприклад, Олена" aria-describedby="owner-name-error" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+                  <p id="owner-name-error" class="hidden text-small text-red-700" role="alert"></p>
+                </div>
+                <div class="grid gap-1">
+                  <label class="text-small font-medium" for="owner-email">Електронна пошта</label>
+                  <input id="owner-email" name="owner-email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" aria-describedby="owner-email-error" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+                  <p id="owner-email-error" class="hidden text-small text-red-700" role="alert"></p>
+                </div>
               </div>
               <p class="text-small text-muted">Це прототип: дані зберігаються лише в цьому браузері й не створюють онлайн-акаунт.</p>
             </fieldset>
             <fieldset id="pet-profile-fields" class="grid gap-4">
               <legend class="text-small font-semibold">Дані улюбленця</legend>
               <div class="grid gap-4 sm:grid-cols-2">
-                <div class="grid gap-1"><label class="text-small font-medium" for="pet-name">Ім’я улюбленця</label><input id="pet-name" name="pet-name" type="text" maxlength="80" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
+                <div class="grid gap-1">
+                  <label class="text-small font-medium" for="pet-name">Ім’я улюбленця</label>
+                  <input id="pet-name" name="pet-name" type="text" minlength="2" required aria-describedby="pet-name-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+                  <p id="pet-name-error" class="hidden text-small text-red-700" role="alert"></p>
+                </div>
                 <div class="grid gap-1"><label class="text-small font-medium" for="pet-species">Вид</label><select id="pet-species" name="pet-species" required class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"><option value="">Оберіть вид</option><option value="Собака">Собака</option><option value="Кіт">Кіт</option><option value="Інша тварина">Інша тварина</option></select></div>
                 <div class="grid gap-1"><label class="text-small font-medium" for="pet-breed">Порода <span class="text-muted">(необов’язково)</span></label><input id="pet-breed" name="pet-breed" type="text" maxlength="80" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
                 <div class="grid gap-1"><label class="text-small font-medium" for="pet-sex">Стать <span class="text-muted">(необов’язково)</span></label><select id="pet-sex" name="pet-sex" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"><option value="">Не вказано</option><option value="Самець">Самець</option><option value="Самка">Самка</option></select></div>
-                <div class="grid gap-1"><label class="text-small font-medium" for="pet-birthdate">Дата народження <span class="text-muted">(необов’язково)</span></label><input id="pet-birthdate" name="pet-birthdate" type="date" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
-                <div class="grid gap-1"><label class="text-small font-medium" for="pet-photo">Фото <span class="text-muted">(до 2 МБ)</span></label><input id="pet-photo" name="pet-photo" type="file" accept="image/png,image/jpeg,image/webp" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-small text-text"></div>
+                <div class="grid gap-1">
+                  <label class="text-small font-medium" for="pet-birthdate">Дата народження <span class="text-muted">(необов’язково)</span></label>
+                  <input id="pet-birthdate" name="pet-birthdate" type="date" aria-describedby="pet-birthdate-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text">
+                  <p id="pet-birthdate-error" class="hidden text-small text-red-700" role="alert"></p>
+                </div>
+                <div class="grid gap-1">
+                  <label class="text-small font-medium" for="pet-photo">Фото <span class="text-muted">(до 2 МБ)</span></label>
+                  <input id="pet-photo" name="pet-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="pet-photo-error" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-small text-text">
+                  <p id="pet-photo-error" class="hidden text-small text-red-700" role="alert"></p>
+                </div>
                 <img id="pet-photo-preview" class="hidden h-32 w-32 rounded-xl object-cover" alt="Попередній перегляд фото улюбленця">
                 <div class="grid gap-1"><label class="text-small font-medium" for="pet-current-weight">Поточна вага, кг <span class="text-muted">(необов’язково)</span></label><input id="pet-current-weight" name="pet-current-weight" type="number" min="1" max="60" step="0.1" inputmode="decimal" class="min-h-11 w-full rounded-lg border border-border-strong bg-white px-4 py-2 text-base text-text"></div>
               </div>
